@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111318">
 <title>Daily Log — 15-day sprints</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{color-scheme:dark;--bg:#111318;--panel:#191d26;--panel2:#11151d;--line:#303642;--text:#edf0f5;--muted:#929baa;--accent:#d6a36c;--green:#8fbd9c;--dim:#262c38}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -163,10 +167,11 @@ footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5}
  <button id="export">Export backup</button>
  <button id="import">Import backup</button>
  <button id="clear">Clear this day</button>
+ <button id="install" class="primary" hidden>Install app</button>
  <input type="file" id="file" accept="application/json" hidden>
 </div>
 <div id="status" role="status"></div>
-<footer>Saved in this browser on this device. Export a backup regularly. Opening the file in a different browser or from a different file location may use separate storage. Data from the old Daily Log (same browser and file location) is imported automatically on first open, and old backup files can be imported too.</footer>
+<footer>Saved in this browser on this device, never uploaded. Works offline once opened from its web address. Clearing the browser's site data wipes the log, so export a backup weekly. Each browser and web address keeps its own separate log: use Export / Import to move it. Old Daily Log backup files can be imported too.</footer>
 </main>
 
 <script>
@@ -393,5 +398,14 @@ $('file').addEventListener('change',async e=>{
  e.target.value='';
 });
 $('clear').addEventListener('click',()=>{if(!confirm(`Clear all check-ins and notes for ${fmt(cur,{weekday:'short',month:'short',day:'numeric'})}?`))return;delete S.days[cur];save('This day cleared');render()});
+/* ---------- installable + offline (only on https or localhost) ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
+$('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('status').textContent='Installed. Open Daily Log from your home screen.'});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 </body></html>
