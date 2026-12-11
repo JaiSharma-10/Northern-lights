@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>Daily Log — 15-day sprints</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#191d26;--panel2:#11151d;--line:#303642;--text:#edf0f5;--muted:#929baa;--accent:#d6a36c;--green:#8fbd9c;--dim:#262c38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:660px;margin:auto;padding:24px 18px 48px}
+header{margin-bottom:16px}
+h1{font-size:25px;letter-spacing:-.5px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
+section{margin-top:22px}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+h2{font-size:17px;margin:0;font-weight:650}.hint{font-size:12px;color:var(--muted)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
+button{border:1px solid var(--line);border-radius:9px;background:#252c38;color:var(--text);padding:9px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:#4a5263}
+button.primary{background:var(--accent);color:#1b1712;border-color:var(--accent);font-weight:650}
+input,select,textarea{font:inherit;color:var(--text)}
+/* day nav */
+.daynav{display:flex;gap:8px;align-items:center}
+.daynav input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);padding:11px;border-radius:12px}
+.daynav button{padding:10px 13px}
+/* sprint card */
+.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+.sp-name{font-size:20px;font-weight:700;letter-spacing:-.3px}.sp-dates{font-size:13px;color:var(--muted)}
+.sp-day{text-align:right;font-size:13px;color:var(--muted)}.sp-day b{display:block;font-size:22px;color:var(--accent)}
+.bar{height:6px;background:var(--dim);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.grid{display:grid;grid-template-columns:62px repeat(15,minmax(0,1fr)) 34px;gap:3px;align-items:center;font-size:11px}
+.grid .rl{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .rc{color:var(--muted);text-align:right}
+.grid .dn{text-align:center;color:#6c7483;font-size:10px}
+.grid .dn.today{color:var(--accent);font-weight:700}
+.cell{aspect-ratio:1;border-radius:4px;background:var(--dim);border:0;padding:0;min-width:0}
+.cell.on{background:var(--green)}
+.cell.future{opacity:.35}
+.cell.today{outline:1.5px solid var(--accent);outline-offset:1px}
+.cell.sel{box-shadow:inset 0 0 0 2px #fff}
+.cell.s1{background:#3a4a40}.cell.s2{background:#4f6b58}.cell.s3{background:#6b937a}.cell.s4{background:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+.stat b{display:block;font-size:19px}.stat span{font-size:11.5px;color:var(--muted)}
+.topics{margin-top:10px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.topics span{border:1px solid var(--line);border-radius:99px;padding:2px 9px}.topics span b{color:var(--text);font-weight:600}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:48px repeat(15,minmax(0,1fr)) 28px;gap:2px}}
+/* rows */
+.trow{border-bottom:1px solid var(--line)}.trow:last-child{border-bottom:0}
+.item{display:flex;align-items:center;gap:13px;padding:14px;min-height:58px}
+input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;border:1.5px solid #687181;border-radius:6px;margin:0;display:grid;place-content:center;cursor:pointer}
+input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+input[type=checkbox]:checked:after{content:"✓";color:#111;font-size:16px;font-weight:800}
+.item label{flex:1;cursor:pointer;min-width:0}
+.item label small{display:block;font-size:12px;color:var(--muted)}
+.done .lbl{color:var(--muted);text-decoration:line-through}
+.tag{font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);margin-left:6px;font-weight:600}
+.mins{width:66px;flex:0 0 66px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 8px;text-align:right}
+.extra{padding:0 14px 13px 49px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:12.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted)}
+.chip.on{background:#2c3a33;border-color:var(--green);color:var(--text)}
+.counter{display:flex;align-items:center;gap:6px;margin-right:12px;font-size:13px;color:var(--muted)}
+.counter button{padding:3px 10px;font-size:15px;line-height:1.2}
+.counter b{min-width:22px;text-align:center;color:var(--text);font-size:15px}
+.del{background:none;border:0;color:#6c7483;padding:4px 6px;font-size:18px;line-height:1}
+.del:hover{color:#e08a8a}
+.addrow{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.addrow input,.addrow select{min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px}
+.addrow input{flex:1}
+.notes{width:100%;min-height:90px;resize:vertical;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}
+.progress{color:var(--muted);font-size:13px;margin-top:12px}
+.progress b{color:var(--text)}
+.empty{padding:14px;color:var(--muted);font-size:14px}
+details{margin-top:22px;color:var(--muted);font-size:14px}
+details summary{cursor:pointer}
+details .card{margin-top:10px;display:grid;gap:10px}
+details input[type=date]{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.actions button{font-size:13px}
+#status{font-size:12px;color:var(--green);min-height:18px;margin-top:9px}
+footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Daily Log</h1>
+ <div class="sub">15-day sprints. Show up daily, review every cycle.</div>
+</header>
+
+<div class="daynav">
+ <button id="prev" aria-label="Previous day">‹</button>
+ <input type="date" id="day" aria-label="Day">
+ <button id="next" aria-label="Next day">›</button>
+ <button id="today">Today</button>
+</div>
+
+<!-- Sprint overview -->
+<section>
+ <div class="card">
+  <div class="sp-top">
+   <div><div class="sp-name" id="sp-name">Sprint 1</div><div class="sp-dates" id="sp-dates"></div></div>
+   <div class="sp-day"><b id="sp-day">Day 1</b>of 15</div>
+  </div>
+  <div class="bar"><i id="sp-bar" style="width:0"></i></div>
+  <div class="grid" id="grid"></div>
+  <div class="stats">
+   <div class="stat"><b id="st-show">0%</b><span>Consistency</span></div>
+   <div class="stat"><b id="st-streak">0</b><span>Day streak (4+ of 6)</span></div>
+   <div class="stat"><b id="st-q">0</b><span id="st-q-sub">SQL · Python Qs</span></div>
+   <div class="stat"><b id="st-hrs">0h</b><span>Focused time</span></div>
+  </div>
+  <div class="topics" id="topics"></div>
+ </div>
+</section>
+
+<!-- Sprint goals -->
+<section>
+ <div class="section-title"><h2>Sprint goals</h2><span class="hint" id="goal-count">0 of 0 done</span></div>
+ <div class="group">
+  <div id="goals"></div>
+  <div class="addrow">
+   <input id="goal-text" maxlength="90" placeholder="e.g. Finish Week 1 of the lakehouse plan">
+   <select id="goal-track" aria-label="Goal track"></select>
+   <button id="goal-add">Add</button>
+  </div>
+ </div>
+</section>
+
+<!-- Daily tracks -->
+<section>
+ <div class="section-title"><h2>Today's focus</h2><span class="hint">Tick it · minutes optional</span></div>
+ <div class="group" id="tracks"></div>
+ <div class="progress" id="progress"></div>
+</section>
+
+<section>
+ <div class="section-title"><h2>Other activities</h2><span class="hint">Optional</span></div>
+ <div class="group">
+  <div id="optional-list"></div>
+  <div class="addrow"><input id="new-optional" maxlength="35" placeholder="Add an optional activity"><button id="add">Add</button></div>
+ </div>
+</section>
+
+<section>
+ <div class="section-title"><h2>Quick note</h2><span class="hint">Optional</span></div>
+ <textarea class="notes" id="notes" placeholder="What did I do? What is the next small step?"></textarea>
+</section>
+
+<section>
+ <div class="section-title"><h2>Sprint review</h2><span class="hint">Fill on day 15</span></div>
+ <textarea class="notes" id="retro" placeholder="What worked? What slipped? One thing to change next sprint."></textarea>
+</section>
+
+<details>
+ <summary>Sprint settings</summary>
+ <div class="card">
+  <label>Sprint 1 started on <input type="date" id="sp-start"></label>
+  <div class="hint">Every sprint is 15 days counted from this date. Goals and reviews belong to the sprint's start date, so changing this hides (but keeps) old goals.</div>
+ </div>
+</details>
+
+<div class="actions">
+ <button id="export">Export backup</button>
+ <button id="import">Import backup</button>
+ <button id="clear">Clear this day</button>
+ <button id="install" class="primary" hidden>Install app</button>
+ <input type="file" id="file" accept="application/json" hidden>
+</div>
+<div id="status" role="status"></div>
+<footer>Saved in this browser on this device, never uploaded. Works offline once opened from its web address. Clearing the browser's site data wipes the log, so export a backup weekly. Each browser and web address keeps its own separate log: use Export / Import to move it. Old Daily Log backup files can be imported too.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='daily-log-sprint-v2', OLD_KEY='daily-log-minimal-v1', LEN=15, DAY=864e5, GOOD=4;
+const TRACKS=[
+ {id:'gym',name:'Gym / movement',short:'Gym',tag:'Health'},
+ {id:'concepts',name:'DE concepts & interview',sub:'dbt · Snowflake · Databricks · SQL · Python',short:'Concepts',tag:'Learn',topics:true},
+ {id:'project',name:'DE project — AWS lakehouse',sub:'S3 · Lambda · Glue · Snowflake · GitHub',short:'Project',tag:'Build'},
+ {id:'questions',name:'DE questions',sub:'SQL · Python practice',short:'Questions',tag:'Practice',counts:true},
+ {id:'poc',name:'Office POC',sub:'Work proof of concept',short:'Office POC',tag:'Work'},
+ {id:'ai',name:'AI / Claude for DE',sub:'Agentic workflows · MCP · automation',short:'AI agents',tag:'Explore'}
+];
+const TOPICS=['dbt','Snowflake','Databricks','SQL','Python','Interview Q&A'];
+const DEFAULT_OPT=[{id:'opt-reading',label:'Reading'},{id:'opt-editing',label:'Editing'},{id:'opt-going-out',label:'Going out'},{id:'opt-training',label:'Training / class'}];
+const REMOVED_OPT=['opt-singing'];
+const V1_OPT=[{id:'opt-training',label:'Training / class'},{id:'opt-singing',label:'Singing'},{id:'opt-other',label:'Other class / activity'}];
+let S, cur;
+
+/* ---------- dates (UTC math, no DST surprises) ---------- */
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const toT=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const fromT=t=>new Date(t).toISOString().slice(0,10);
+const addDays=(s,n)=>fromT(toT(s)+n*DAY);
+const fmt=(s,o={month:'short',day:'numeric'})=>new Date(toT(s)).toLocaleDateString(undefined,{...o,timeZone:'UTC'});
+function sprintOf(s){
+ const diff=Math.round((toT(s)-toT(S.settings.sprintStart))/DAY), idx=Math.floor(diff/LEN), start=addDays(S.settings.sprintStart,idx*LEN);
+ return {num:idx+1,start,end:addDays(start,LEN-1),day:diff-idx*LEN+1};
+}
+
+/* ---------- storage (falls back to memory if the browser blocks it) ---------- */
+const mem={};let storageOK=true;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return mem[k]??null}},
+ set(k,v){try{localStorage.setItem(k,v)}catch(e){storageOK=false;mem[k]=v}}};
+const blankDay=()=>({checks:{},mins:{},topics:[],sql:0,py:0,notes:''});
+function load(){
+ try{S=JSON.parse(store.get(KEY)||'null')}catch(e){S=null}
+ if(!S||!S.days){
+  S={app:'Daily Log',version:2,settings:{sprintStart:today(),optional:DEFAULT_OPT.slice()},days:{},sprints:{}};
+  let old=null;try{old=JSON.parse(store.get(OLD_KEY)||'null')}catch(e){}
+  if(old&&Object.keys(old).length){migrateV1(old,true);persist()}
+ }
+ S.settings=S.settings||{};S.settings.sprintStart=S.settings.sprintStart||today();
+ S.settings.optional=S.settings.optional||DEFAULT_OPT.slice();S.sprints=S.sprints||{};
+ DEFAULT_OPT.forEach(o=>{if(!S.settings.optional.some(x=>x.id===o.id))S.settings.optional.push({...o})});
+ S.settings.optional=S.settings.optional.filter(o=>!REMOVED_OPT.includes(o.id));
+}
+function migrateV1(records,setStart){
+ const dates=Object.keys(records).sort();
+ if(setStart&&dates.length)S.settings.sprintStart=dates[0];
+ let n=0;
+ for(const d of dates){
+  if(S.days[d])continue;
+  const r=records[d]||{}, c=r.checks||{}, day=blankDay();
+  day.checks={gym:!!c.gym,project:!!c.project,concepts:!!c.interview,questions:!!c.questions};
+  V1_OPT.forEach(o=>{if(!c[o.id])return;day.checks[o.id]=true;if(!S.settings.optional.some(x=>x.id===o.id))S.settings.optional.push({...o})});
+  (r.custom||[]).forEach(x=>{if(!S.settings.optional.some(o=>o.id===x.id))S.settings.optional.push({id:x.id,label:x.label});if(x.checked)day.checks[x.id]=true});
+  day.notes=r.notes||'';S.days[d]=day;n++;
+ }
+ return n;
+}
+function persist(){store.set(KEY,JSON.stringify(S))}
+function save(msg='Saved on this device'){persist();$('status').textContent=storageOK?msg:'Storage is blocked here: changes last until you close the tab. Export a backup.'}
+const getDay=d=>S.days[d]||blankDay();
+function editDay(fn){const d=S.days[cur]||(S.days[cur]=blankDay());fn(d);save();renderDayState();renderSprint()}
+function sprintData(start){return S.sprints[start]||(S.sprints[start]={goals:[],retro:''})}
+const doneCount=d=>{const r=S.days[d];return r?TRACKS.filter(t=>r.checks[t.id]).length:0};
+
+/* ---------- build static track rows ---------- */
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function buildTracks(){
+ const box=$('tracks');
+ TRACKS.forEach(t=>{
+  const wrap=el('div','trow');wrap.dataset.track=t.id;
+  const row=el('div','item',`<input type="checkbox" id="t-${t.id}"><label for="t-${t.id}"><span class="lbl">${t.name}</span><span class="tag">${t.tag}</span>${t.sub?`<small>${t.sub}</small>`:''}</label><input class="mins" type="number" min="0" step="5" inputmode="numeric" placeholder="min" aria-label="Minutes on ${t.short}">`);
+  wrap.append(row);
+  const cb=row.querySelector('input[type=checkbox]'), mins=row.querySelector('.mins');
+  cb.addEventListener('change',()=>editDay(d=>d.checks[t.id]=cb.checked));
+  mins.addEventListener('input',()=>editDay(d=>{const v=Math.max(0,parseInt(mins.value)||0);d.mins[t.id]=v;if(v>0)d.checks[t.id]=true}));
+  if(t.topics){
+   const ex=el('div','extra');
+   TOPICS.forEach(name=>{const b=el('button','chip');b.textContent=name;b.dataset.topic=name;b.type='button';
+    b.addEventListener('click',()=>editDay(d=>{d.topics=d.topics||[];const i=d.topics.indexOf(name);if(i>=0)d.topics.splice(i,1);else{d.topics.push(name);d.checks[t.id]=true}}));ex.append(b)});
+   wrap.append(ex);
+  }
+  if(t.counts){
+   const ex=el('div','extra');
+   [['sql','SQL'],['py','Python']].forEach(([k,label])=>{
+    const c=el('div','counter',`${label} <button type="button" aria-label="One less ${label} question">−</button><b data-count="${k}">0</b><button type="button" aria-label="One more ${label} question">+</button>`);
+    const [minus,plus]=c.querySelectorAll('button');
+    minus.addEventListener('click',()=>editDay(d=>d[k]=Math.max(0,(d[k]||0)-1)));
+    plus.addEventListener('click',()=>editDay(d=>{d[k]=(d[k]||0)+1;d.checks[t.id]=true}));
+    ex.append(c);
+   });
+   wrap.append(ex);
+  }
+  box.append(wrap);
+ });
+ const sel=$('goal-track');
+ [...TRACKS.map(t=>[t.id,t.short]),['other','Other']].forEach(([v,l])=>{const o=el('option');o.value=v;o.textContent=l;sel.append(o)});
+}
+
+/* ---------- render ---------- */
+function renderDayState(){
+ const r=getDay(cur);
+ TRACKS.forEach(t=>{
+  const wrap=document.querySelector(`.trow[data-track="${t.id}"]`), cb=$('t-'+t.id), mins=wrap.querySelector('.mins');
+  cb.checked=!!r.checks[t.id];wrap.querySelector('.item').classList.toggle('done',cb.checked);
+  if(document.activeElement!==mins)mins.value=r.mins&&r.mins[t.id]?r.mins[t.id]:'';
+ });
+ document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',(r.topics||[]).includes(b.dataset.topic)));
+ document.querySelectorAll('[data-count]').forEach(b=>b.textContent=r[b.dataset.count]||0);
+ const n=doneCount(cur);
+ $('progress').innerHTML=`<b>${n} of ${TRACKS.length}</b> focus tracks done${n>=GOOD?' — good day ✓':` · ${GOOD-n} more for a good day`}`;
+}
+function renderOptional(){
+ const box=$('optional-list'), r=getDay(cur);box.innerHTML='';
+ S.settings.optional.forEach(o=>{
+  const wrap=el('div','trow'), row=el('div','item'), cb=el('input'), lab=el('label'), sp=el('span','lbl');
+  cb.type='checkbox';cb.id='o-'+o.id;cb.checked=!!r.checks[o.id];lab.htmlFor=cb.id;sp.textContent=o.label;lab.append(sp);
+  row.classList.toggle('done',cb.checked);row.append(cb,lab);
+  cb.addEventListener('change',()=>{editDay(d=>d.checks[o.id]=cb.checked);row.classList.toggle('done',cb.checked)});
+  if(!DEFAULT_OPT.some(x=>x.id===o.id)){
+   const del=el('button','del');del.textContent='×';del.title='Remove this activity';del.setAttribute('aria-label','Remove '+o.label);
+   del.addEventListener('click',()=>{if(!confirm(`Remove "${o.label}" from the list? Past check-ins stay in your data.`))return;S.settings.optional=S.settings.optional.filter(x=>x.id!==o.id);save();renderOptional()});
+   row.append(del);
+  }
+  wrap.append(row);box.append(wrap);
+ });
+}
+function renderSprint(){
+ const sp=sprintOf(cur), now=today(), nowSp=sprintOf(now);
+ $('sp-name').textContent=sp.num>=1?`Sprint ${sp.num}`:'Before Sprint 1';
+ $('sp-dates').textContent=`${fmt(sp.start)} – ${fmt(sp.end,{month:'short',day:'numeric',year:'numeric'})}`;
+ $('sp-day').textContent=`Day ${sp.day}`;
+ const elapsed=now<sp.start?0:now>sp.end?LEN:nowSp.day;
+ $('sp-bar').style.width=(elapsed/LEN*100)+'%';
+
+ // grid
+ const g=$('grid');g.innerHTML='';
+ const days=[...Array(LEN)].map((_,i)=>addDays(sp.start,i));
+ g.append(el('div','rl',''));
+ days.forEach(d=>{const x=el('div','dn'+(d===now?' today':''));x.textContent=+d.slice(8);g.append(x)});
+ g.append(el('div','rc',''));
+ let totalOn=0;
+ TRACKS.forEach(t=>{
+  const lab=el('div','rl');lab.textContent=t.short;lab.title=t.name;g.append(lab);
+  let c=0;
+  days.forEach(d=>{const on=!!(S.days[d]&&S.days[d].checks[t.id]);if(on){c++;if(d<=now)totalOn++}g.append(cellFor(d,on?'on':'',`${t.short} · ${fmt(d)}${on?' ✓':''}`,now))});
+  const rc=el('div','rc');rc.textContent=`${c}/${LEN}`;g.append(rc);
+ });
+ const lab=el('div','rl');lab.textContent='Score';lab.style.color='var(--text)';g.append(lab);
+ let good=0;
+ days.forEach(d=>{const n=doneCount(d);if(n>=GOOD)good++;const lvl=n===0?'':n>=GOOD?'s4':n>=3?'s3':n>=2?'s2':'s1';g.append(cellFor(d,lvl,`${fmt(d)} · ${n} of ${TRACKS.length}`,now))});
+ const rc=el('div','rc');rc.textContent=`${good}★`;rc.title='Good days (4+ of 6)';g.append(rc);
+
+ // stats
+ let sql=0,py=0,mins=0;const tc={};
+ days.forEach(d=>{const r=S.days[d];if(!r)return;sql+=r.sql||0;py+=r.py||0;Object.values(r.mins||{}).forEach(m=>mins+=m||0);(r.topics||[]).forEach(x=>tc[x]=(tc[x]||0)+1)});
+ $('st-show').textContent=elapsed?Math.round(totalOn/(elapsed*TRACKS.length)*100)+'%':'—';
+ $('st-streak').textContent=streak();
+ $('st-q').textContent=`${sql} · ${py}`;
+ $('st-hrs').textContent=mins>=60?(mins/60).toFixed(mins%60?1:0)+'h':mins+'m';
+ const tp=$('topics');tp.innerHTML='';
+ const lead=el('span');lead.style.border='0';lead.style.paddingLeft='0';lead.textContent='Concept days:';tp.append(lead);
+ TOPICS.forEach(x=>{const s=el('span');s.innerHTML=`${x} <b>${tc[x]||0}</b>`;tp.append(s)});
+
+ renderGoals(sp);
+ const retro=$('retro');if(document.activeElement!==retro)retro.value=(S.sprints[sp.start]||{}).retro||'';
+}
+function cellFor(d,cls,title,now){
+ const b=el('button','cell '+cls+(d>now?' future':'')+(d===now?' today':'')+(d===cur?' sel':''));
+ b.type='button';b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>setDate(d));return b;
+}
+function streak(){
+ let d=today(),n=0;if(doneCount(d)<GOOD)d=addDays(d,-1);
+ while(doneCount(d)>=GOOD&&n<3650){n++;d=addDays(d,-1)}return n;
+}
+function renderGoals(sp){
+ const box=$('goals'), goals=(S.sprints[sp.start]||{goals:[]}).goals;box.innerHTML='';
+ if(!goals.length)box.append(el('div','empty','No goals yet. Pick 3–5 outcomes you can finish in 15 days.'));
+ goals.forEach(gl=>{
+  const wrap=el('div','trow'), row=el('div','item'+(gl.done?' done':'')), cb=el('input'), lab=el('label'), sp1=el('span','lbl'), tg=el('span','tag');
+  cb.type='checkbox';cb.id='g-'+gl.id;cb.checked=gl.done;lab.htmlFor=cb.id;sp1.textContent=gl.text;
+  const tr=TRACKS.find(t=>t.id===gl.track);tg.textContent=tr?tr.short:'Other';lab.append(sp1,tg);
+  cb.addEventListener('change',()=>{gl.done=cb.checked;save();renderGoals(sp)});
+  const del=el('button','del');del.textContent='×';del.title='Delete goal';del.setAttribute('aria-label','Delete goal '+gl.text);
+  del.addEventListener('click',()=>{if(!confirm('Delete this goal?'))return;const sd=sprintData(sp.start);sd.goals=sd.goals.filter(x=>x.id!==gl.id);save();renderGoals(sp)});
+  row.append(cb,lab,del);wrap.append(row);box.append(wrap);
+ });
+ $('goal-count').textContent=`${goals.filter(x=>x.done).length} of ${goals.length} done`;
+}
+function render(){renderDayState();renderOptional();$('notes').value=getDay(cur).notes||'';$('sp-start').value=S.settings.sprintStart;renderSprint()}
+function setDate(d){if(!d)return;cur=d;$('day').value=d;render()}
+
+/* ---------- events ---------- */
+load();buildTracks();setDate(today());
+$('day').addEventListener('change',e=>setDate(e.target.value));
+$('prev').addEventListener('click',()=>setDate(addDays(cur,-1)));
+$('next').addEventListener('click',()=>setDate(addDays(cur,1)));
+$('today').addEventListener('click',()=>setDate(today()));
+$('notes').addEventListener('input',e=>{const d=S.days[cur]||(S.days[cur]=blankDay());d.notes=e.target.value;save()});
+$('retro').addEventListener('input',e=>{sprintData(sprintOf(cur).start).retro=e.target.value;save()});
+$('sp-start').addEventListener('change',e=>{if(!e.target.value)return;S.settings.sprintStart=e.target.value;save('Sprint start updated');renderSprint()});
+$('goal-add').addEventListener('click',()=>{const v=$('goal-text').value.trim();if(!v)return;sprintData(sprintOf(cur).start).goals.push({id:'g'+Date.now(),text:v,track:$('goal-track').value,done:false});$('goal-text').value='';save();renderSprint()});
+$('goal-text').addEventListener('keydown',e=>{if(e.key==='Enter')$('goal-add').click()});
+$('add').addEventListener('click',()=>{const v=$('new-optional').value.trim();if(!v)return;S.settings.optional.push({id:'custom-'+Date.now(),label:v});$('new-optional').value='';save();renderOptional()});
+$('new-optional').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()});
+$('export').addEventListener('click',()=>{persist();const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daily-log-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('status').textContent='Backup exported'});
+$('import').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const data=JSON.parse(await f.text());
+  if(data.days){
+   S.days={...S.days,...data.days};S.sprints={...S.sprints,...(data.sprints||{})};
+   if(data.settings){if(data.settings.sprintStart)S.settings.sprintStart=data.settings.sprintStart;(data.settings.optional||[]).forEach(o=>{if(!S.settings.optional.some(x=>x.id===o.id))S.settings.optional.push(o)})}
+  }else if(data.records){
+   const fresh=!Object.keys(S.days).length;
+   Object.keys(data.records).forEach(d=>delete S.days[d]);migrateV1(data.records,fresh);
+  }else throw Error('unknown format');
+  save('Backup imported');render();
+ }catch(err){$('status').textContent='Could not read that backup file'}
+ e.target.value='';
+});
+$('clear').addEventListener('click',()=>{if(!confirm(`Clear all check-ins and notes for ${fmt(cur,{weekday:'short',month:'short',day:'numeric'})}?`))return;delete S.days[cur];save('This day cleared');render()});
+/* ---------- installable + offline (only on https or localhost) ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
+$('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('status').textContent='Installed. Open Daily Log from your home screen.'});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+</script>
+</body></html>

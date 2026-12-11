@@ -1,34 +1,15 @@
-// Offline support for Daily Log.
-// Serves the saved copy at once (works with no network), and refreshes that copy
-// in the background so a new upload shows up on the next open.
-// Your log itself lives in the browser's localStorage, never in this cache.
-const CACHE = 'daily-log-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
-});
-
+// Retires the old Daily Log worker that ran at the site root.
+// Phones that installed the Daily Log here fetch this file on their next visit:
+// it clears the old offline copy, removes itself and reloads the page,
+// so the new home page and the apps in daily-tracker/ and financial-tracker/ load.
+// Entries are in localStorage, which is not touched.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    const key = req.mode === 'navigate' ? './' : req;
-    const hit = await cache.match(key, { ignoreSearch: true });
-    const fresh = fetch(req).then(res => {
-      if (res.ok) cache.put(key, res.clone());
-      return res;
-    }).catch(async () => hit || (await cache.match('./')) || Response.error());
-    if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
-    return fresh;
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith('daily-log-')).map(k => caches.delete(k)));
+    await self.registration.unregister();
+    const clients = await self.clients.matchAll({ type: 'window' });
+    clients.forEach(c => c.navigate(c.url));
   })());
 });
