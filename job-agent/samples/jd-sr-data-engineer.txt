@@ -1,0 +1,12 @@
+Sr Data Engineer
+Requirements summary (sample JD for testing score-jd)
+- 6 years in data integration and data warehousing, ETL/ELT patterns, SDLC practices
+- Snowflake: SnowSQL, Snowpipe with AWS S3, Streams and Tasks, stored procedures, merge, RBAC, security policies, performance and cost optimization
+- dbt Cloud: models, incremental loads, snapshots, DAG impact, job scheduling, deployments
+- AWS: S3, Glue, Lambda, Athena
+- Preferred: Spark, Flink, Kafka, Airflow, Iceberg; HVR (Fivetran) and SnapLogic a plus
+- Orchestration: Control-M, Apache Airflow
+- Programming: SQL, Python, PySpark
+- Code management: GitHub/GitLab, branching and merging, deployments
+- Dimensional modeling, data quality, data validations; data governance and data catalogs
+- Preferred: SAP HANA; cloud: AWS required, Azure preferred

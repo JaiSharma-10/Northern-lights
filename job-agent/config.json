@@ -1,0 +1,51 @@
+{
+  "profile": {
+    "years_experience": 6,
+    "my_skills": ["Snowflake", "dbt", "SQL", "Python", "Pandas", "Databricks", "Git", "CI/CD", "Azure",
+                  "Power BI", "Informatica", "SSIS", "Teradata", "ETL/ELT", "Data Modeling",
+                  "Medallion Architecture", "Data Quality", "RBAC"],
+    "basic_skills": ["AWS", "Airflow", "Snowpipe", "Streams/Tasks"],
+    "target_titles": ["data engineer", "analytics engineer", "snowflake developer", "dbt developer",
+                      "etl developer", "data platform engineer"],
+    "exclude_title_keywords": ["intern", "fresher", "trainee", "sales", "data entry", "analyst", "tester", "testing"],
+    "preferred_locations": ["bengaluru", "bangalore", "hyderabad", "pune", "gurugram", "gurgaon", "noida",
+                            "delhi", "remote", "hybrid"],
+    "dream_companies": ["Snowflake", "Databricks", "dbt Labs"]
+  },
+  "gmail": {
+    "query": "(from:jobalerts-noreply@linkedin.com OR from:jobs-noreply@linkedin.com OR from:jobs-listings@linkedin.com OR from:naukri.com) -subject:OTP -subject:password -subject:\"Naukri Pro\" newer_than:14d",
+    "max_messages": 100
+  },
+  "digest": {
+    "min_score": 50,
+    "min_score_by_source": {"linkedin": 35},
+    "top_n": 30
+  },
+  "sources": {
+    "title_keywords": ["data engineer", "analytics engineer", "data platform", "etl", "dbt", "snowflake",
+                       "databricks", "data architect", "big data", "pyspark", "data developer"],
+    "locations": ["india", "bengaluru", "bangalore", "hyderabad", "pune", "gurugram", "gurgaon", "noida",
+                  "delhi", "mumbai", "chennai", "kolkata"],
+    "adzuna": {
+      "enabled": true,
+      "country": "in",
+      "queries": ["data engineer", "snowflake data engineer", "azure data engineer", "aws data engineer",
+                  "databricks data engineer", "pyspark data engineer", "analytics engineer dbt"],
+      "pages": 2,
+      "max_days_old": 14
+    },
+    "greenhouse": {
+      "enabled": true,
+      "boards": ["databricks", "okta", "stripe", "sigmoid", "druva", "zenoti", "anaplan", "fivetran", "gitlab",
+                 "coinbase", "zscaler", "rubrik", "singlestore", "smartsheet"]
+    }
+  },
+  "market": {
+    "sources": ["adzuna", "greenhouse"],
+    "min_jobs": 30,
+    "experience": [3, 10]
+  },
+  "ai_coach": {
+    "model": "claude-opus-5-5"
+  }
+}

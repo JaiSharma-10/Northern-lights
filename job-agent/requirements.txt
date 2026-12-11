@@ -1,0 +1,6 @@
+beautifulsoup4
+requests
+truststore
+google-api-python-client
+google-auth-oauthlib
+anthropic  # optional: only for --coach

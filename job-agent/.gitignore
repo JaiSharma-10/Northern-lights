@@ -1,0 +1,9 @@
+credentials.json
+token.json
+*.db
+reports/
+debug/
+scheduled.log
+.venv/
+__pycache__/
+.env
