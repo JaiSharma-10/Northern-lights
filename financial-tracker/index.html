@@ -99,7 +99,7 @@ details .card{margin-top:8px;display:grid;gap:10px}
 <div class="prog cycle-prog"><i id="cycle-bar"></i></div>
 
 <div class="card welcome" id="welcome" hidden>
- <b>Welcome.</b> <span class="small">Moving from the old Ledger? Open it, tap <b>Backup JSON</b>, then tap <b>Restore backup</b> below and pick that file. Starting fresh? Tap <b>Edit budgets</b> to set your income and budgets.</span>
+ <b>Welcome.</b> <span class="small">Moving from the old Ledger? Open it, tap <b>Backup JSON</b>, then tap <b>Restore backup</b> below and pick that file. Starting fresh? Your ₹49,000 monthly budget is already filled in: tap <b>Edit budgets</b> to add your income or change it.</span>
 </div>
 
 <div class="grid">
@@ -175,6 +175,8 @@ const $=id=>document.getElementById(id);
 const KEY='ledger-v2', OLD_KEY='ledger_cycle_2026_11_27_v1', DAY=864e5;
 const DEFAULT_CATS=['Rent + essentials','Groceries','Transport / Auto','Food + Zomato + Coffee','Social + Entertainment','Miscellaneous','Buffer'];
 const METHODS=['UPI','Card','Cash','Other'];
+// Default monthly budget (₹49,000), used until you change budgets in the app.
+const DEFAULT_BUDGETS={'Rent + essentials':22400,'Groceries':7500,'Transport / Auto':4000,'Food + Zomato + Coffee':3000,'Social + Entertainment':4000,'Miscellaneous':2500,'Buffer':5600};
 let S, view, editingId=null, editMode=false, selCat='', selDay='', formCat='';
 
 /* ---------- storage (memory fallback if the browser blocks it) ---------- */
@@ -201,7 +203,7 @@ const cycleLen=start=>Math.round((toT(cycleEnd(start))-toT(start))/DAY)+1;
 function cycleConf(start){
  if(S.cycles[start])return S.cycles[start];
  const keys=Object.keys(S.cycles).sort();
- const src=S.cycles[keys.filter(k=>k<start).pop()||keys.find(k=>k>start)]||{budgets:{},income:0};
+ const src=S.cycles[keys.filter(k=>k<start).pop()||keys.find(k=>k>start)]||{budgets:DEFAULT_BUDGETS,income:0};
  return {budgets:{...src.budgets},income:src.income||0};
 }
 function ownCycle(start){if(!S.cycles[start])S.cycles[start]=cycleConf(start);return S.cycles[start]}
