@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "The Ledger — spending cycles",
-  "short_name": "Ledger",
+  "name": "Financial Tracker — spending cycles",
+  "short_name": "Financial Tracker",
   "description": "Monthly spending tracker with budgets, pace and safe-to-spend. Data stays on this device.",
   "start_url": "./",
   "scope": "./",

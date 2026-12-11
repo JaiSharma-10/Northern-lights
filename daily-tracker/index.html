@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111318">
-<title>Daily Log — 15-day sprints</title>
+<title>Daily Tracker — 15-day sprints</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -87,7 +87,7 @@ footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5}
 <body>
 <main>
 <header>
- <h1>Daily Log</h1>
+ <h1>Daily Tracker</h1>
  <div class="sub">15-day sprints. Show up daily, review every cycle.</div>
 </header>
 
@@ -210,7 +210,7 @@ const blankDay=()=>({checks:{},mins:{},topics:[],sql:0,py:0,notes:''});
 function load(){
  try{S=JSON.parse(store.get(KEY)||'null')}catch(e){S=null}
  if(!S||!S.days){
-  S={app:'Daily Log',version:2,settings:{sprintStart:today(),optional:DEFAULT_OPT.slice()},days:{},sprints:{}};
+  S={app:'Daily Tracker',version:2,settings:{sprintStart:today(),optional:DEFAULT_OPT.slice()},days:{},sprints:{}};
   let old=null;try{old=JSON.parse(store.get(OLD_KEY)||'null')}catch(e){}
   if(old&&Object.keys(old).length){migrateV1(old,true);persist()}
  }
@@ -405,7 +405,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
 $('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});
-window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('status').textContent='Installed. Open Daily Log from your home screen.'});
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('status').textContent='Installed. Open Daily Tracker from your home screen.'});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 </body></html>

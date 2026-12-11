@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Daily Log — 15-day sprints",
-  "short_name": "Daily Log",
+  "name": "Daily Tracker — 15-day sprints",
+  "short_name": "Daily Tracker",
   "description": "Daily tracker with 15-day sprints for DE study, projects and habits. Data stays on this device.",
   "start_url": "./",
   "scope": "./",

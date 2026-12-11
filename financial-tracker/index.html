@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1118">
-<title>The Ledger</title>
+<title>Financial Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -87,7 +87,7 @@ details .card{margin-top:8px;display:grid;gap:10px}
 <body>
 <main>
 <header class="top">
- <div><h1>The Ledger</h1><div class="sub">Monthly spending cycles · saved on this device only</div></div>
+ <div><h1>Financial Tracker</h1><div class="sub">Monthly spending cycles · saved on this device only</div></div>
  <button class="icon" id="eye" aria-label="Hide amounts" title="Hide amounts">👁</button>
 </header>
 
@@ -208,7 +208,7 @@ function ownCycle(start){if(!S.cycles[start])S.cycles[start]=cycleConf(start);re
 const inCycle=start=>{const end=cycleEnd(start);return S.entries.filter(e=>e.date>=start&&e.date<=end)};
 
 /* ---------- load / save ---------- */
-function blank(){return{app:'The Ledger',version:2,settings:{cycleDay:27,fixed:['Rent + essentials'],hide:false},categories:DEFAULT_CATS.slice(),cycles:{},entries:[]}}
+function blank(){return{app:'Financial Tracker',version:2,settings:{cycleDay:27,fixed:['Rent + essentials'],hide:false},categories:DEFAULT_CATS.slice(),cycles:{},entries:[]}}
 function load(){
  try{S=JSON.parse(store.get(KEY)||'null')}catch(e){S=null}
  if(!S||!Array.isArray(S.entries)){
@@ -450,7 +450,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
 $('install').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true};
-window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('status').textContent='Installed. Open The Ledger from your home screen.'});
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('status').textContent='Installed. Open Financial Tracker from your home screen.'});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 </body>

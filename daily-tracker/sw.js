@@ -1,8 +1,8 @@
-// Offline support for Daily Log.
+// Offline support for Daily Tracker.
 // Serves the saved copy at once (works with no network), and refreshes that copy
 // in the background so a new upload shows up on the next open.
 // Your log itself lives in the browser's localStorage, never in this cache.
-const CACHE = 'daily-tracker-v1';
+const CACHE = 'daily-tracker-v2';
 const SCOPE = new URL('./', self.location).pathname;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
