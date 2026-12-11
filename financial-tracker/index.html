@@ -423,6 +423,26 @@ $('method').innerHTML=METHODS.map(m=>`<option>${m}</option>`).join('');
 $('cycle-day').value=S.settings.cycleDay;
 view=cycleStart(today());resetForm();render();
 
+/* ---------- budget link: #budgets={"Category":amount,...} sets this cycle's budgets ----------
+   The part after # never reaches the web server, so the figures stay between the link and this phone. */
+function applyBudgetLink(){
+ const m=location.hash.match(/^#budgets=(.+)$/);if(!m)return;
+ history.replaceState(null,'',location.pathname+location.search);
+ let clean;
+ try{
+  const b=JSON.parse(decodeURIComponent(m[1]));if(!b||typeof b!=='object'||Array.isArray(b))throw 0;
+  clean=Object.fromEntries(Object.entries(b).filter(([k,v])=>k.trim()&&k.length<=40&&Number.isFinite(+v)&&+v>=0).map(([k,v])=>[k.trim(),Math.round(+v)]));
+  if(!Object.keys(clean).length)throw 0;
+ }catch(e){alert('That budget link could not be read.');return}
+ const total=Object.values(clean).reduce((a,c)=>a+c,0);
+ setTimeout(()=>{
+  if(!confirm(`Set this cycle's budgets to ${money(total)} across ${Object.keys(clean).length} categories? Your expenses are not touched.`))return;
+  const r=importV1({budgets:clean,entries:[]});view=r.start;save(`Budgets set: ${money(total)} a month`);
+ },50);
+}
+applyBudgetLink();
+window.addEventListener('hashchange',applyBudgetLink);
+
 /* ---------- installable + offline (https or localhost only) ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
