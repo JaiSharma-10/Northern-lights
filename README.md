@@ -7,7 +7,7 @@ Personal operating system for continuous improvement — career, fitness, learni
 | | What it is | Open | Code |
 |---|---|---|---|
 | **Daily Tracker** | 15-day sprints for study, projects and habits | [Open app](https://jaisharma-10.github.io/Northern-lights/daily-tracker/) | [`daily-tracker/`](daily-tracker/) |
-| **Financial Tracker** | Monthly spending cycles, budgets and savings | [Open app](https://jaisharma-10.github.io/Northern-lights/financial-tracker/) | [`financial-tracker/`](financial-tracker/) |
+| **Financial Tracker** | Simple monthly spending against a ₹49,000 budget | [Open app](https://jaisharma-10.github.io/Northern-lights/financial-tracker/) | [`financial-tracker/`](financial-tracker/) |
 | **job-agent** | Ranks LinkedIn and Naukri job alerts from Gmail | Runs on a laptop | [`job-agent/`](job-agent/) |
 
 ## Daily Tracker
