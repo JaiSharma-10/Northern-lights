@@ -13,442 +13,231 @@
 :root{color-scheme:dark;--bg:#0e1118;--panel:#171c27;--panel2:#202737;--line:#2b3445;--text:#f2f5fb;--muted:#9aa6b8;--accent:#8bb7ff;--bad:#ff8585;--warn:#f0c674;--good:#7bd9ae}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:720px;margin:auto;padding:16px 16px 40px}
-h1{font-size:25px;margin:6px 0 2px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:13px}
+main{max-width:640px;margin:auto;padding:16px 16px 40px}
+h1{font-size:24px;margin:6px 0 12px;letter-spacing:-.4px}
 h2{font-size:17px;margin:0}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.small,.muted{color:var(--muted);font-size:12px}
-input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px;background:var(--panel2);color:var(--text)}
-input,select{width:100%;min-width:0}
+.small{color:var(--muted);font-size:12px}
+input,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px;background:var(--panel2);color:var(--text)}
+input{width:100%;min-width:0}
 button{cursor:pointer;background:#263957;border-color:#3b5276;font-weight:600}
 button.secondary{background:var(--panel2);border-color:var(--line);font-weight:500}
-button.danger{background:#45252b;border-color:#6a343d}
-button.mini{padding:5px 10px;font-size:12px}
-button.icon{padding:7px 11px;font-size:16px;background:var(--panel2);border-color:var(--line)}
+button.mini{padding:5px 11px;font-size:12px}
 label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
-.amt{font-variant-numeric:tabular-nums;transition:filter .2s}
-body.hide .amt{filter:blur(7px)}
-/* cycle nav */
-.cyclenav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.cyclenav .cname{flex:1;text-align:center}.cname b{display:block;font-size:16px}.cname span{font-size:12px;color:var(--muted)}
-.cyclenav button{padding:8px 14px;background:var(--panel2);border-color:var(--line)}
-.prog{height:6px;background:#2a3241;border-radius:20px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);width:0}
-.cycle-prog{margin-bottom:14px}
-/* metrics */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.amt{font-variant-numeric:tabular-nums}
+.cyclenav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cyclenav b{flex:1;text-align:center;font-size:15px}
+.cyclenav button{padding:7px 14px;background:var(--panel2);border-color:var(--line)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .metric{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px}
-.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:21px;margin:3px 0 1px}
-.metric span{font-size:11px;color:var(--muted)}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pace{display:flex;gap:10px;align-items:flex-start}
-.pace .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:0 0 10px;background:var(--muted)}
-.pace b{display:block}
-.welcome{border-color:#3b5276;background:#162033}
-/* form */
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.full{grid-column:1/-1}
+.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:20px;margin-top:3px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.full{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:13px;padding:6px 11px;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
 .chip.on{background:#263957;border-color:var(--accent);color:var(--text)}
-.formbtns{display:flex;gap:8px}.formbtns button{flex:1}
-/* chart */
-.chart{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:12px;position:relative;border-bottom:1px solid var(--line)}
-.chart .b{flex:1;min-width:0;background:#3a5a8c;border-radius:3px 3px 0 0;min-height:2px;cursor:pointer;position:relative}
-.chart .b.over{background:var(--warn)}.chart .b.future{background:#232a38}.chart .b.today{outline:1.5px solid var(--accent);outline-offset:1px}
-.chart .b.sel{background:var(--accent)}
-.chart .avg{position:absolute;left:0;right:0;border-top:1px dashed #6c7a93;pointer-events:none}
-.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
-/* categories */
-.cat{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.cat:last-child{border:0}
-.catname{font-weight:600}.tag{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--warn);margin-left:6px;font-weight:700}
-.cat .prog{margin:7px 0 5px;height:8px}
-.cat.active .catname{color:var(--accent)}
-.editrow{display:grid;grid-template-columns:1fr 110px auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.editrow label{margin:0;display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}
-.editrow input[type=checkbox]{width:auto}
-@media(max-width:480px){.editrow{grid-template-columns:1fr auto auto}.editrow .nm{grid-column:1/-1}}
-.addcat{display:flex;gap:8px;margin-top:10px}
-/* history */
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
-.dayhead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:12px 0 4px;border-bottom:1px solid var(--line);font-weight:600}
-.entry{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #222a38}
-.entry .info{flex:1;min-width:0;cursor:pointer}.entry .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.entry .x{background:none;border:0;color:#6c7a93;font-size:20px;padding:2px 6px;font-weight:400}.entry .x:hover{color:var(--bad)}
+.btns{display:flex;gap:8px}.btns button{flex:1}
+.cat{padding:9px 0;border-bottom:1px solid var(--line)}.cat:last-child{border:0}
+.prog{height:7px;background:#2a3241;border-radius:20px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%}
+.cat input{width:110px;padding:6px 8px;text-align:right}
+.total{padding-top:10px;font-weight:600}
+.day{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;padding:12px 0 4px;border-bottom:1px solid var(--line)}
+.entry{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #222a38}
+.entry .info{flex:1;min-width:0;cursor:pointer}.entry .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .entry.editing{background:#1d2840;border-radius:8px}
-.empty{color:var(--muted);padding:12px 0}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-details{color:var(--muted);font-size:14px;margin:6px 0 12px}details summary{cursor:pointer;padding:6px 0}
-details .card{margin-top:8px;display:grid;gap:10px}
-#status{font-size:12px;color:var(--good);min-height:18px;margin-top:4px}
+.x{background:none;border:0;color:#6c7a93;font-size:20px;padding:2px 6px;font-weight:400}.x:hover{color:var(--bad)}
+.empty{color:var(--muted);padding:10px 0}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#status{font-size:12px;color:var(--good);min-height:18px;margin-top:8px}
 .notice{color:var(--muted);font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
 <main>
-<header class="top">
- <div><h1>Financial Tracker</h1><div class="sub">Monthly spending cycles · saved on this device only</div></div>
- <button class="icon" id="eye" aria-label="Hide amounts" title="Hide amounts">👁</button>
-</header>
+<h1>Financial Tracker</h1>
 
 <div class="cyclenav">
- <button id="cprev" aria-label="Previous cycle">‹</button>
- <div class="cname"><b id="cycle-name"></b><span id="cycle-sub"></span></div>
- <button id="cnext" aria-label="Next cycle">›</button>
-</div>
-<div class="prog cycle-prog"><i id="cycle-bar"></i></div>
-
-<div class="card welcome" id="welcome" hidden>
- <b>Welcome.</b> <span class="small">Moving from the old Ledger? Open it, tap <b>Backup JSON</b>, then tap <b>Restore backup</b> below and pick that file. Starting fresh? Your ₹49,000 monthly budget is already filled in: tap <b>Edit budgets</b> to add your income or change it.</span>
+ <button id="prev" aria-label="Previous month">‹</button>
+ <b id="cycle"></b>
+ <button id="next" aria-label="Next month">›</button>
 </div>
 
-<div class="grid">
- <div class="metric"><small>Spent</small><strong class="amt" id="m-spent">₹0</strong><span id="m-spent-sub"></span></div>
- <div class="metric"><small>Left in budget</small><strong class="amt" id="m-left">₹0</strong><span id="m-left-sub"></span></div>
- <div class="metric"><small>Safe per day</small><strong class="amt" id="m-safe">—</strong><span id="m-safe-sub"></span></div>
- <div class="metric"><small>Saved</small><strong class="amt" id="m-saved">—</strong><span id="m-saved-sub"></span></div>
+<div class="metrics">
+ <div class="metric"><small>Spent</small><strong class="amt" id="spent">₹0</strong></div>
+ <div class="metric"><small>Left</small><strong class="amt" id="left">₹0</strong></div>
+ <div class="metric"><small>Per day left</small><strong class="amt" id="perday">—</strong></div>
 </div>
-
-<div class="card pace"><i class="dot" id="pace-dot"></i><div><b id="pace-title"></b><span class="small" id="pace-sub"></span></div></div>
 
 <section class="card">
- <h2 id="form-title">Add an expense</h2>
- <div class="formgrid">
-  <div><label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="e.g. 250"></div>
+ <h2 id="form-title">Add expense</h2>
+ <div class="form">
+  <div><label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="250"></div>
   <div><label for="date">Date</label><input id="date" type="date"></div>
-  <div class="full"><label>Category</label><div class="chips" id="cat-chips"></div></div>
-  <div><label for="note">Description</label><input id="note" maxlength="100" placeholder="e.g. Auto to office" list="note-list"><datalist id="note-list"></datalist></div>
-  <div><label for="method">Paid with</label><select id="method"></select></div>
-  <div class="full formbtns"><button id="add">＋ Add expense</button><button class="secondary" id="cancel-edit" hidden>Cancel</button></div>
+  <div class="full"><label>Category</label><div class="chips" id="chips"></div></div>
+  <div class="full"><label for="note">Note (optional)</label><input id="note" maxlength="100" placeholder="e.g. Auto to office"></div>
+  <div class="full btns"><button id="save">Add expense</button><button class="secondary" id="cancel" hidden>Cancel</button></div>
  </div>
 </section>
 
 <section class="card">
- <div class="row"><h2>Daily spending</h2><span class="small">Excludes fixed costs · dashed line = daily allowance</span></div>
- <div class="chart" id="chart"></div>
- <div class="axis"><span id="ax-start"></span><span id="ax-end"></span></div>
+ <div class="row"><h2>Budget</h2><button class="secondary mini" id="edit">Edit</button></div>
+ <div id="budget"></div>
 </section>
 
 <section class="card">
- <div class="row"><h2>Budget by category</h2><button class="secondary mini" id="edit-budgets">Edit budgets</button></div>
- <div id="categories"></div>
- <div id="budget-editor" hidden>
-  <div class="small" style="margin:10px 0">Changes apply to this cycle. A new cycle starts with the previous cycle's budgets. <b>Fixed</b> costs (like rent) are left out of pace and safe-per-day.</div>
-  <label for="income">Income this cycle (₹)</label><input id="income" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. salary">
-  <div id="edit-rows" style="margin-top:8px"></div>
-  <div class="addcat"><input id="new-cat" maxlength="40" placeholder="New category"><button class="secondary" id="add-cat">Add</button></div>
- </div>
+ <div class="row"><h2>Expenses</h2><span class="small" id="count"></span></div>
+ <div id="list"></div>
 </section>
 
-<section class="card">
- <div class="row"><h2>Expense history</h2><span class="small" id="hist-count">0 entries</span></div>
- <div class="filters">
-  <input id="search" placeholder="Search description" aria-label="Search description">
-  <select id="filter" aria-label="Filter category"></select>
- </div>
- <div id="history"></div>
- <div class="actions">
-  <button class="secondary" id="csv">Export CSV (this cycle)</button>
-  <button class="secondary" id="backup">Backup JSON (all)</button>
-  <button class="secondary" id="restore">Restore backup</button>
-  <button class="danger" id="clear">Clear this cycle</button>
-  <button id="install" class="full" hidden style="grid-column:1/-1">Install app</button>
- </div>
- <input id="restore-file" type="file" accept="application/json,.json" hidden>
- <div id="status" role="status"></div>
-</section>
-
-<details>
- <summary>Settings</summary>
- <div class="card">
-  <label for="cycle-day">A cycle starts on day (1–28) of each month</label>
-  <input id="cycle-day" type="number" min="1" max="28" step="1">
-  <div class="small">Use your salary date. Changing it regroups your expenses; nothing is deleted.</div>
- </div>
-</details>
-
-<p class="notice">Your entries never leave this device: they are stored in this browser, not on the website. Export a JSON backup every week or two, and before changing phones or clearing browser data. Tap 👁 to hide amounts when someone is looking at your screen.</p>
+<div class="actions">
+ <button class="secondary" id="csv">Export CSV</button>
+ <button class="secondary" id="backup">Backup</button>
+ <button class="secondary" id="restore">Restore</button>
+</div>
+<button id="install" hidden style="width:100%;margin-top:8px">Install app</button>
+<input id="file" type="file" accept="application/json,.json" hidden>
+<div id="status" role="status"></div>
+<p class="notice">Months run from the 27th to the 26th. Your entries stay on this device only; tap Backup every week or two. Tap an expense to edit it.</p>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
-const KEY='ledger-v2', OLD_KEY='ledger_cycle_2026_11_27_v1', DAY=864e5;
-const DEFAULT_CATS=['Rent + essentials','Groceries','Transport / Auto','Food + Zomato + Coffee','Social + Entertainment','Miscellaneous','Buffer'];
-const METHODS=['UPI','Card','Cash','Other'];
-// Default monthly budget (₹49,000), used until you change budgets in the app.
-const DEFAULT_BUDGETS={'Rent + essentials':22400,'Groceries':7500,'Transport / Auto':4000,'Food + Zomato + Coffee':3000,'Social + Entertainment':4000,'Miscellaneous':2500,'Buffer':5600};
-let S, view, editingId=null, editMode=false, selCat='', selDay='', formCat='';
+const KEY='ledger-v2', OLD_KEY='ledger_cycle_2026_11_27_v1', DAY=864e5, CYCLE_DAY=27;
+const BUDGET={'Rent + essentials':22400,'Groceries':7500,'Transport / Auto':4000,'Food + Zomato + Coffee':3000,'Social + Entertainment':4000,'Miscellaneous':2500,'Buffer':5600}; // ₹49,000
+const CATS=Object.keys(BUDGET);
+let S, view, editingId=null, editBudget=false, formCat=CATS[1];
 
-/* ---------- storage (memory fallback if the browser blocks it) ---------- */
+/* storage, with a memory fallback if the browser blocks it */
 const mem={};let storageOK=true;
-const store={get(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return mem[k]??null}},
- set(k,v){try{localStorage.setItem(k,v)}catch(e){storageOK=false;mem[k]=v}}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){storageOK=false;mem[k]=v}}};
 
-/* ---------- helpers ---------- */
+/* helpers */
 const pad=n=>String(n).padStart(2,'0');
 function today(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
 const toT=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
-const fromT=t=>new Date(t).toISOString().slice(0,10);
-const addDays=(s,n)=>fromT(toT(s)+n*DAY);
+const addDays=(s,n)=>new Date(toT(s)+n*DAY).toISOString().slice(0,10);
 const fmt=(s,o={day:'numeric',month:'short'})=>new Date(toT(s)).toLocaleDateString('en-IN',{...o,timeZone:'UTC'});
-const money=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(Number(n)||0)).toLocaleString('en-IN');
+const money=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(+n||0)).toLocaleString('en-IN');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sum=a=>a.reduce((s,e)=>s+Number(e.amount||0),0);
+const sum=a=>a.reduce((s,e)=>s+(+e.amount||0),0);
 
-/* ---------- cycles ---------- */
-function cycleStart(s,day=S.settings.cycleDay){let [y,m,d]=s.split('-').map(Number);if(d<day){m--;if(m<1){m=12;y--}}return `${y}-${pad(m)}-${pad(day)}`}
-function shiftCycle(start,n){let [y,m]=start.split('-').map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return `${y}-${pad(m)}-${pad(S.settings.cycleDay)}`}
-const cycleEnd=start=>addDays(shiftCycle(start,1),-1);
-const cycleLen=start=>Math.round((toT(cycleEnd(start))-toT(start))/DAY)+1;
-function cycleConf(start){
- if(S.cycles[start])return S.cycles[start];
- const keys=Object.keys(S.cycles).sort();
- const src=S.cycles[keys.filter(k=>k<start).pop()||keys.find(k=>k>start)]||{budgets:DEFAULT_BUDGETS,income:0};
- return {budgets:{...src.budgets},income:src.income||0};
-}
-function ownCycle(start){if(!S.cycles[start])S.cycles[start]=cycleConf(start);return S.cycles[start]}
+/* months: 27th to 26th */
+function cycleStart(s){let [y,m,d]=s.split('-').map(Number);if(d<CYCLE_DAY){m--;if(m<1){m=12;y--}}return `${y}-${pad(m)}-${pad(CYCLE_DAY)}`}
+function shift(start,n){let [y,m]=start.split('-').map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return `${y}-${pad(m)}-${pad(CYCLE_DAY)}`}
+const cycleEnd=start=>addDays(shift(start,1),-1);
 const inCycle=start=>{const end=cycleEnd(start);return S.entries.filter(e=>e.date>=start&&e.date<=end)};
+function budgetsFor(start){
+ if(S.cycles[start])return S.cycles[start].budgets;
+ const keys=Object.keys(S.cycles).sort(), prev=keys.filter(k=>k<start).pop()||keys.find(k=>k>start);
+ return {...(prev?S.cycles[prev].budgets:BUDGET)};
+}
+const catsFor=start=>[...new Set([...CATS,...inCycle(start).map(e=>e.category)])];
 
-/* ---------- load / save ---------- */
-function blank(){return{app:'Financial Tracker',version:2,settings:{cycleDay:27,fixed:['Rent + essentials'],hide:false},categories:DEFAULT_CATS.slice(),cycles:{},entries:[]}}
+/* load / save (same data as the earlier version, so nothing is lost) */
 function load(){
  try{S=JSON.parse(store.get(KEY)||'null')}catch(e){S=null}
  if(!S||!Array.isArray(S.entries)){
-  S=blank();
+  S={app:'Financial Tracker',version:2,entries:[],cycles:{}};
   let old=null;try{old=JSON.parse(store.get(OLD_KEY)||'null')}catch(e){}
-  if(old&&old.budgets){importV1(old);persist()}
+  if(old&&Array.isArray(old.entries)){importOld(old);persist()}
  }
- S.settings={cycleDay:27,fixed:[],hide:false,...S.settings};S.cycles=S.cycles||{};S.categories=S.categories||DEFAULT_CATS.slice();
+ S.cycles=S.cycles||{};
 }
-function importV1(d){
- Object.keys(d.budgets||{}).forEach(c=>{if(!S.categories.includes(c))S.categories.push(c)});
- const ents=Array.isArray(d.entries)?d.entries:[];
- const first=ents.map(e=>e.date).filter(Boolean).sort()[0];
- const start=cycleStart(first||today());
- const conf=ownCycle(start);conf.budgets={...conf.budgets,...Object.fromEntries(Object.entries(d.budgets||{}).map(([k,v])=>[k,Number(v)||0]))};
+function importOld(d){
  const ids=new Set(S.entries.map(e=>e.id));let n=0;
- ents.forEach(e=>{if(!e||!e.date||ids.has(e.id))return;if(!S.categories.includes(e.category))S.categories.push(e.category);
-  S.entries.push({id:e.id||Date.now()+Math.random(),date:e.date,category:e.category,note:e.note||'',amount:Number(e.amount)||0,method:e.method||''});n++});
- return {n,start};
+ (d.entries||[]).forEach(e=>{if(e&&e.date&&!ids.has(e.id)){S.entries.push({id:e.id||Date.now()+Math.random(),date:e.date,category:e.category,note:e.note||'',amount:+e.amount||0});n++}});
+ return n;
 }
 function persist(){store.set(KEY,JSON.stringify(S))}
-function save(msg){persist();$('status').textContent=storageOK?(msg||''):'Storage is blocked here: changes last until you close the tab. Export a backup.';render()}
+function save(msg){persist();$('status').textContent=storageOK?(msg||''):'Storage is blocked here: changes last until you close the tab. Tap Backup.';render()}
 
-/* ---------- render ---------- */
+/* render */
 function render(){
- document.body.classList.toggle('hide',!!S.settings.hide);
- const start=view,end=cycleEnd(start),len=cycleLen(start),conf=cycleConf(start),now=today();
- const ents=inCycle(start), fixed=new Set(S.settings.fixed);
- const budget=c=>Number(conf.budgets[c]||0);
- const totalBudget=S.categories.reduce((s,c)=>s+budget(c),0);
- const varBudget=S.categories.filter(c=>!fixed.has(c)).reduce((s,c)=>s+budget(c),0);
- const spent=sum(ents), varEnts=ents.filter(e=>!fixed.has(e.category)), varSpent=sum(varEnts);
- const elapsed=now<start?0:now>end?len:Math.round((toT(now)-toT(start))/DAY)+1;
- const daysLeft=now>end?0:now<start?len:len-elapsed+1;
+ const start=view,end=cycleEnd(start),now=today(),ents=inCycle(start),b=budgetsFor(start),cats=catsFor(start);
+ const total=cats.reduce((s,c)=>s+(+b[c]||0),0), spent=sum(ents), left=total-spent;
+ const daysLeft=now>end?0:now<start?Math.round((toT(end)-toT(start))/DAY)+1:Math.round((toT(end)-toT(now))/DAY)+1;
+ $('cycle').textContent=`${fmt(start)} – ${fmt(end,{day:'numeric',month:'short',year:'numeric'})}`;
+ $('spent').textContent=money(spent);
+ $('left').textContent=money(left);$('left').style.color=left<0?'var(--bad)':'var(--good)';
+ $('perday').textContent=daysLeft?money(Math.max(0,left)/daysLeft):'—';
 
- $('cycle-name').textContent=`${fmt(start)} – ${fmt(end,{day:'numeric',month:'short',year:'numeric'})}`;
- $('cycle-sub').textContent=now<start?'Upcoming cycle':now>end?'Past cycle':`Day ${elapsed} of ${len} · ${len-elapsed} day${len-elapsed===1?'':'s'} to go`;
- $('cycle-bar').style.width=(elapsed/len*100)+'%';
- $('welcome').hidden=!(S.entries.length===0&&Object.keys(S.cycles).length===0);
+ // category chips
+ $('chips').innerHTML='';
+ CATS.forEach(c=>{const x=document.createElement('button');x.type='button';x.className='chip'+(c===formCat?' on':'');x.textContent=c;x.onclick=()=>{formCat=c;render()};$('chips').append(x)});
 
- // metrics
- $('m-spent').textContent=money(spent);$('m-spent-sub').textContent=`${ents.length} expense${ents.length===1?'':'s'}`;
- const left=totalBudget-spent;
- $('m-left').textContent=money(left);$('m-left').style.color=totalBudget?(left<0?'var(--bad)':'var(--good)'):'';
- $('m-left-sub').textContent=totalBudget?`of ${money(totalBudget)}`:'set budgets';
- if(daysLeft&&varBudget){const safe=Math.max(0,varBudget-varSpent)/daysLeft;$('m-safe').textContent=money(safe);$('m-safe-sub').textContent=`for ${daysLeft} day${daysLeft===1?'':'s'} incl. today`}
- else{$('m-safe').textContent='—';$('m-safe-sub').textContent=varBudget?'cycle over':'set budgets'}
- if(conf.income){const saved=conf.income-spent;$('m-saved').textContent=money(saved);$('m-saved').style.color=saved<0?'var(--bad)':'';$('m-saved-sub').textContent=`${Math.round(saved/conf.income*100)}% of ${money(conf.income)}`}
- else{$('m-saved').textContent='—';$('m-saved').style.color='';$('m-saved-sub').textContent='add income in budgets'}
-
- // pace
- let dot='var(--muted)',title,sub='';
- if(!varBudget){title='Set budgets to see your pace';sub=' Tap Edit budgets below.'}
- else if(!elapsed){title='This cycle has not started yet'}
- else{
-  const expected=varBudget*elapsed/len, diff=varSpent-expected;
-  const fixedB=totalBudget-varBudget, fixedS=spent-varSpent;
-  const projected=Math.max(fixedB,fixedS)+varSpent/elapsed*len;
-  if(diff>0){dot=diff>varBudget*.1?'var(--bad)':'var(--warn)';title=`${money(diff)} over pace`}
-  else{dot='var(--good)';title=`On track · ${money(-diff)} under pace`}
-  sub=now>end?` You spent ${money(spent)} of ${money(totalBudget)}.`:` At this rate you'll spend about ${money(projected)} by ${fmt(end)} (budget ${money(totalBudget)}).`;
- }
- $('pace-dot').style.background=dot;$('pace-title').textContent=title;$('pace-sub').innerHTML=`<span class="amt">${esc(sub)}</span>`;
-
- renderForm();renderChart(start,len,varBudget,varEnts,now);renderCategories(conf,ents,fixed);renderHistory(ents);
-}
-function renderForm(){
- if(!S.categories.includes(formCat))formCat=S.categories[0]||'';
- const chips=$('cat-chips');chips.innerHTML='';
- S.categories.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip'+(c===formCat?' on':'');b.textContent=c;b.onclick=()=>{formCat=c;renderForm()};chips.append(b)});
- const notes=[...new Set(S.entries.slice().sort((a,b)=>b.id-a.id).map(e=>e.note).filter(Boolean))].slice(0,30);
- $('note-list').innerHTML=notes.map(n=>`<option value="${esc(n)}">`).join('');
-}
-function renderChart(start,len,varBudget,varEnts,now){
- const byDay={};varEnts.forEach(e=>byDay[e.date]=(byDay[e.date]||0)+Number(e.amount));
- const days=[...Array(len)].map((_,i)=>addDays(start,i));
- const allowance=varBudget/len, max=Math.max(allowance*1.4,...days.map(d=>byDay[d]||0),1);
- const ch=$('chart');ch.innerHTML='';
- days.forEach(d=>{const v=byDay[d]||0, b=document.createElement('div');
-  b.className='b'+(d>now?' future':'')+(v>allowance&&allowance?' over':'')+(d===now?' today':'')+(d===selDay?' sel':'');
-  b.style.height=(d>now?4:Math.max(2,v/max*100))+'%';b.title=`${fmt(d,{weekday:'short',day:'numeric',month:'short'})} · ${S.settings.hide?'hidden':money(v)}`;
-  b.onclick=()=>{selDay=selDay===d?'':d;render()};ch.append(b)});
- if(allowance){const a=document.createElement('div');a.className='avg';a.style.bottom=(allowance/max*100)+'%';ch.append(a)}
- $('ax-start').textContent=fmt(start);$('ax-end').textContent=fmt(days[len-1]);
-}
-function renderCategories(conf,ents,fixed){
- $('categories').hidden=editMode;$('budget-editor').hidden=!editMode;$('edit-budgets').textContent=editMode?'Done':'Edit budgets';
- if(editMode){renderEditor(conf);return}
- $('categories').innerHTML=S.categories.map((c,i)=>{
-  const spent=sum(ents.filter(e=>e.category===c)), b=Number(conf.budgets[c]||0), pct=b?spent/b*100:(spent?100:0);
-  const color=pct>100?'var(--bad)':(pct>85&&!fixed.has(c))?'var(--warn)':'var(--accent)';
-  return `<div class="cat${selCat===c?' active':''}" data-i="${i}"><div class="row"><span><span class="catname">${esc(c)}</span>${fixed.has(c)?'<span class="tag">fixed</span>':''}</span><span class="amt"><b>${money(spent)}</b> <span class="small">/ ${money(b)}</span></span></div><div class="prog"><i style="width:${Math.min(100,pct)}%;background:${color}"></i></div><div class="small amt">${b?`${pct.toFixed(0)}% used · ${money(Math.abs(b-spent))} ${b>=spent?'left':'over'}`:'No budget set'}</div></div>`;
- }).join('');
- $('categories').querySelectorAll('.cat').forEach(el=>el.onclick=()=>{const c=S.categories[+el.dataset.i];selCat=selCat===c?'':c;render()});
-}
-function renderEditor(conf){
- const inc=$('income');if(document.activeElement!==inc)inc.value=conf.income||'';
- const box=$('edit-rows');box.innerHTML='';
- S.categories.forEach(c=>{
-  const row=document.createElement('div');row.className='editrow';
-  row.innerHTML=`<input class="nm" maxlength="40" aria-label="Category name"><input class="bd" type="number" min="0" step="1" inputmode="decimal" aria-label="Budget" placeholder="₹ budget"><label><input type="checkbox" class="fx"> Fixed</label><button class="secondary mini del" aria-label="Delete category">×</button>`;
-  const nm=row.querySelector('.nm'), bd=row.querySelector('.bd'), fx=row.querySelector('.fx');
-  nm.value=c;bd.value=conf.budgets[c]||'';fx.checked=S.settings.fixed.includes(c);
-  bd.onchange=()=>{ownCycle(view).budgets[c]=Math.max(0,Number(bd.value)||0);save('Budget saved')};
-  fx.onchange=()=>{S.settings.fixed=fx.checked?[...new Set([...S.settings.fixed,c])]:S.settings.fixed.filter(x=>x!==c);save()};
-  nm.onchange=()=>renameCat(c,nm.value.trim(),nm);
-  row.querySelector('.del').onclick=()=>deleteCat(c);
+ // budget
+ $('edit').textContent=editBudget?'Done':'Edit';
+ const box=$('budget');box.innerHTML='';
+ cats.forEach(c=>{
+  const s=sum(ents.filter(e=>e.category===c)), bb=+b[c]||0, pct=bb?s/bb*100:(s?100:0);
+  const color=pct>100?'var(--bad)':pct>85?'var(--warn)':'var(--accent)';
+  const row=document.createElement('div');row.className='cat';
+  if(editBudget){
+   row.innerHTML=`<div class="row"><span>${esc(c)}</span><input type="number" min="0" step="100" inputmode="decimal" aria-label="Budget for ${esc(c)}"></div>`;
+   const inp=row.querySelector('input');inp.value=bb;
+   inp.onchange=()=>{if(!S.cycles[start])S.cycles[start]={budgets:budgetsFor(start)};S.cycles[start].budgets[c]=Math.max(0,Math.round(+inp.value||0));save('Budget saved')};
+  }else{
+   row.innerHTML=`<div class="row"><span>${esc(c)}</span><span class="amt">${money(s)} <span class="small">/ ${money(bb)}</span></span></div><div class="prog"><i style="width:${Math.min(100,pct)}%;background:${color}"></i></div>`;
+  }
   box.append(row);
  });
-}
-function renameCat(oldN,newN,input){
- if(!newN||newN===oldN){input.value=oldN;return}
- if(S.categories.includes(newN)){alert('A category with that name already exists.');input.value=oldN;return}
- S.categories=S.categories.map(c=>c===oldN?newN:c);
- Object.values(S.cycles).forEach(cy=>{if(oldN in cy.budgets){cy.budgets[newN]=cy.budgets[oldN];delete cy.budgets[oldN]}});
- S.entries.forEach(e=>{if(e.category===oldN)e.category=newN});
- S.settings.fixed=S.settings.fixed.map(c=>c===oldN?newN:c);
- if(selCat===oldN)selCat=newN;if(formCat===oldN)formCat=newN;
- save('Category renamed');
-}
-function deleteCat(c){
- const used=S.entries.filter(e=>e.category===c).length;
- if(used){alert(`${used} expense${used===1?' uses':'s use'} "${c}". Rename the category instead, or move those expenses first.`);return}
- if(!confirm(`Delete the category "${c}"?`))return;
- S.categories=S.categories.filter(x=>x!==c);Object.values(S.cycles).forEach(cy=>delete cy.budgets[c]);S.settings.fixed=S.settings.fixed.filter(x=>x!==c);
- save('Category deleted');
-}
-function renderHistory(ents){
- const f=$('filter');f.innerHTML='<option value="">All categories</option>'+S.categories.map(c=>`<option ${c===selCat?'selected':''}>${esc(c)}</option>`).join('');
- const q=$('search').value.trim().toLowerCase();
- const list=ents.filter(e=>(!selCat||e.category===selCat)&&(!selDay||e.date===selDay)&&(!q||(e.note||'').toLowerCase().includes(q)))
-  .sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
- const filtered=selCat||selDay||q;
- $('hist-count').innerHTML=`${list.length} entr${list.length===1?'y':'ies'}${filtered?` · <span class="amt">${money(sum(list))}</span>`:''}${selDay?` · ${fmt(selDay)} <button class="secondary mini" id="clear-day">show all</button>`:''}`;
- if($('clear-day'))$('clear-day').onclick=()=>{selDay='';render()};
- const box=$('history');box.innerHTML='';
- if(!list.length){box.innerHTML=`<div class="empty">${ents.length?'No expenses match this filter.':'No expenses in this cycle yet.'}</div>`;return}
- let lastDay='';
+ const t=document.createElement('div');t.className='row total';t.innerHTML=`<span>Total</span><span class="amt">${money(spent)} <span class="small">/ ${money(total)}</span></span>`;box.append(t);
+
+ // expenses
+ const list=ents.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $('count').textContent=`${list.length} this month`;
+ const lb=$('list');lb.innerHTML='';
+ if(!list.length){lb.innerHTML='<div class="empty">No expenses yet.</div>';return}
+ let last='';
  list.forEach(e=>{
-  if(e.date!==lastDay){lastDay=e.date;const h=document.createElement('div');h.className='dayhead';
-   h.innerHTML=`<span>${esc(fmt(e.date,{weekday:'short',day:'numeric',month:'short'}))}</span><span class="amt">${money(sum(list.filter(x=>x.date===e.date)))}</span>`;box.append(h)}
-  const row=document.createElement('div');row.className='entry'+(e.id===editingId?' editing':'');
-  row.innerHTML=`<div class="info" title="Tap to edit"><b>${esc(e.note||e.category)}</b><span class="small">${esc(e.category)}${e.method?' · '+esc(e.method):''}</span></div><span class="amt"><b>${money(e.amount)}</b></span><button class="x" aria-label="Delete expense">×</button>`;
-  row.querySelector('.info').onclick=()=>startEdit(e);
-  row.querySelector('.x').onclick=()=>{if(!confirm(`Delete "${e.note||e.category}" (${money(e.amount)})?`))return;S.entries=S.entries.filter(x=>x.id!==e.id);if(editingId===e.id)resetForm();save('Expense deleted')};
-  box.append(row);
+  if(e.date!==last){last=e.date;const h=document.createElement('div');h.className='day';h.innerHTML=`<span>${esc(fmt(e.date,{weekday:'short',day:'numeric',month:'short'}))}</span><span class="amt">${money(sum(list.filter(x=>x.date===e.date)))}</span>`;lb.append(h)}
+  const r=document.createElement('div');r.className='entry'+(e.id===editingId?' editing':'');
+  r.innerHTML=`<div class="info"><b>${esc(e.note||e.category)}</b><span class="small">${esc(e.category)}</span></div><span class="amt">${money(e.amount)}</span><button class="x" aria-label="Delete">×</button>`;
+  r.querySelector('.info').onclick=()=>startEdit(e);
+  r.querySelector('.x').onclick=()=>{if(confirm(`Delete ${money(e.amount)} · ${e.note||e.category}?`)){S.entries=S.entries.filter(x=>x.id!==e.id);if(editingId===e.id)resetForm();save('Deleted')}};
+  lb.append(r);
  });
 }
 
-/* ---------- add / edit ---------- */
-function resetForm(){editingId=null;$('amount').value='';$('note').value='';$('date').value=today();$('form-title').textContent='Add an expense';$('add').textContent='＋ Add expense';$('cancel-edit').hidden=true}
-function startEdit(e){editingId=e.id;$('amount').value=e.amount;$('note').value=e.note||'';$('date').value=e.date;$('method').value=e.method||METHODS[0];formCat=e.category;
- $('form-title').textContent='Edit expense';$('add').textContent='Save changes';$('cancel-edit').hidden=false;render();$('form-title').scrollIntoView({behavior:'smooth',block:'center'})}
-$('add').onclick=()=>{
- const amount=Number($('amount').value), date=$('date').value, note=$('note').value.trim();
- if(!date||!Number.isFinite(amount)||amount<=0){alert('Enter an amount above 0 and a date.');$('amount').focus();return}
- if(!formCat){alert('Add a category first (Edit budgets).');return}
- const rec={date,category:formCat,note,amount,method:$('method').value};
- if(editingId!=null){Object.assign(S.entries.find(x=>x.id===editingId)||{},rec);resetForm();view=cycleStart(date);save('Expense updated')}
+/* add / edit */
+function resetForm(){editingId=null;$('amount').value='';$('note').value='';$('date').value=today();$('form-title').textContent='Add expense';$('save').textContent='Add expense';$('cancel').hidden=true}
+function startEdit(e){editingId=e.id;$('amount').value=e.amount;$('note').value=e.note||'';$('date').value=e.date;if(CATS.includes(e.category))formCat=e.category;
+ $('form-title').textContent='Edit expense';$('save').textContent='Save';$('cancel').hidden=false;render();$('form-title').scrollIntoView({behavior:'smooth',block:'center'})}
+$('save').onclick=()=>{
+ const amount=+$('amount').value, date=$('date').value, note=$('note').value.trim();
+ if(!date||!(amount>0)){alert('Enter an amount and a date.');$('amount').focus();return}
+ const rec={date,category:formCat,note,amount};
+ if(editingId!=null){const e=S.entries.find(x=>x.id===editingId);if(e)Object.assign(e,rec);resetForm();view=cycleStart(date);save('Saved')}
  else{S.entries.push({id:Date.now(),...rec});$('amount').value='';$('note').value='';view=cycleStart(date);save(`Added ${money(amount)} · ${formCat}`);$('amount').focus()}
 };
-$('amount').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()});
-$('note').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()});
-$('cancel-edit').onclick=()=>{resetForm();render()};
+['amount','note'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('save').click()}));
+$('cancel').onclick=()=>{resetForm();render()};
+$('prev').onclick=()=>{view=shift(view,-1);render()};
+$('next').onclick=()=>{view=shift(view,1);render()};
+$('edit').onclick=()=>{editBudget=!editBudget;render()};
 
-/* ---------- other events ---------- */
-$('cprev').onclick=()=>{view=shiftCycle(view,-1);selDay='';render()};
-$('cnext').onclick=()=>{view=shiftCycle(view,1);selDay='';render()};
-$('eye').onclick=()=>{S.settings.hide=!S.settings.hide;save()};
-$('edit-budgets').onclick=()=>{editMode=!editMode;render()};
-$('income').onchange=e=>{ownCycle(view).income=Math.max(0,Number(e.target.value)||0);save('Income saved')};
-$('add-cat').onclick=()=>{const v=$('new-cat').value.trim();if(!v)return;if(S.categories.includes(v)){alert('That category already exists.');return}S.categories.push(v);$('new-cat').value='';save('Category added')};
-$('new-cat').addEventListener('keydown',e=>{if(e.key==='Enter')$('add-cat').click()});
-$('filter').onchange=e=>{selCat=e.target.value;render()};
-$('search').oninput=()=>render();
-$('cycle-day').onchange=e=>{
- const d=Math.min(28,Math.max(1,parseInt(e.target.value)||27));e.target.value=d;if(d===S.settings.cycleDay)return;
- const old=S.cycles;S.cycles={};S.settings.cycleDay=d;
- Object.keys(old).sort().forEach(k=>{const nk=cycleStart(k,d);if(!S.cycles[nk])S.cycles[nk]=old[k]});
- view=cycleStart(today());save('Cycle day updated');
-};
+/* export, backup, restore */
 function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('csv').onclick=()=>{
- const rows=[['Date','Category','Description','Paid with','Amount'],...inCycle(view).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,e.category,e.note,e.method,e.amount])];
- const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
- download(new Blob(['﻿'+csv],{type:'text/csv'}),`ledger_${view}.csv`);$('status').textContent='CSV exported';
-};
-$('backup').onclick=()=>{persist();download(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),`ledger_backup_${today()}.json`);$('status').textContent='Backup exported'};
-$('restore').onclick=()=>$('restore-file').click();
-$('restore-file').onchange=async ev=>{
- const file=ev.target.files[0];if(!file)return;
+$('csv').onclick=()=>{const rows=[['Date','Category','Note','Amount'],...inCycle(view).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,e.category,e.note,e.amount])];
+ download(new Blob(['﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),`expenses_${view}.csv`);$('status').textContent='CSV exported'};
+$('backup').onclick=()=>{persist();download(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),`financial_backup_${today()}.json`);$('status').textContent='Backup saved'};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async ev=>{
+ const f=ev.target.files[0];if(!f)return;
  try{
-  const d=JSON.parse(await file.text());
-  if(Array.isArray(d.entries)&&Array.isArray(d.categories)&&d.settings){
-   if(!confirm(`Replace everything here with this backup (${d.entries.length} expenses)?`))return;
-   S=d;S.settings={cycleDay:27,fixed:[],hide:false,...S.settings};S.cycles=S.cycles||{};view=cycleStart(today());save('Backup restored');
-  }else if(d.budgets&&Array.isArray(d.entries)){
-   const only=!d.entries.length;
-   if(!confirm(only?'Set these budgets for the current cycle? Your expenses are not touched.':`Import the old Ledger backup (${d.entries.length} expenses and its budgets)? Expenses already here are kept.`))return;
-   const r=importV1(d);view=r.start;save(only?'Budgets set for this cycle':`Imported ${r.n} expenses from the old Ledger`);
-  }else throw Error('format');
+  const d=JSON.parse(await f.text());if(!Array.isArray(d.entries))throw 0;
+  if(d.cycles){if(!confirm(`Replace everything here with this backup (${d.entries.length} expenses)?`))return;S={app:'Financial Tracker',version:2,entries:d.entries,cycles:d.cycles};save('Backup restored')}
+  else{if(!confirm(`Add ${d.entries.length} expenses from this older backup? Expenses already here are kept.`))return;const n=importOld(d);save(`Added ${n} expenses`)}
  }catch(e){alert('That backup file could not be read.')}
  finally{ev.target.value=''}
 };
-$('clear').onclick=()=>{const n=inCycle(view).length;if(!n){alert('No expenses in this cycle.');return}
- if(!confirm(`Delete all ${n} expenses in ${fmt(view)} – ${fmt(cycleEnd(view))}? Export a backup first if you may need them.`))return;
- const end=cycleEnd(view);S.entries=S.entries.filter(e=>e.date<view||e.date>end);save('Cycle cleared')};
 
-/* ---------- start ---------- */
-load();
-$('method').innerHTML=METHODS.map(m=>`<option>${m}</option>`).join('');
-$('cycle-day').value=S.settings.cycleDay;
-view=cycleStart(today());resetForm();render();
+/* start */
+load();view=cycleStart(today());resetForm();render();
 
-/* ---------- budget link: #budgets={"Category":amount,...} sets this cycle's budgets ----------
-   The part after # never reaches the web server, so the figures stay between the link and this phone. */
-function applyBudgetLink(){
- const m=location.hash.match(/^#budgets=(.+)$/);if(!m)return;
- history.replaceState(null,'',location.pathname+location.search);
- let clean;
- try{
-  const b=JSON.parse(decodeURIComponent(m[1]));if(!b||typeof b!=='object'||Array.isArray(b))throw 0;
-  clean=Object.fromEntries(Object.entries(b).filter(([k,v])=>k.trim()&&k.length<=40&&Number.isFinite(+v)&&+v>=0).map(([k,v])=>[k.trim(),Math.round(+v)]));
-  if(!Object.keys(clean).length)throw 0;
- }catch(e){alert('That budget link could not be read.');return}
- const total=Object.values(clean).reduce((a,c)=>a+c,0);
- setTimeout(()=>{
-  if(!confirm(`Set this cycle's budgets to ${money(total)} across ${Object.keys(clean).length} categories? Your expenses are not touched.`))return;
-  const r=importV1({budgets:clean,entries:[]});view=r.start;save(`Budgets set: ${money(total)} a month`);
- },50);
-}
-applyBudgetLink();
-window.addEventListener('hashchange',applyBudgetLink);
-
-/* ---------- installable + offline (https or localhost only) ---------- */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+/* installable + offline (https or localhost only) */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))
  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-}
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
 $('install').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true};

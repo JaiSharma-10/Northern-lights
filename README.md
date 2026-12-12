@@ -21,13 +21,12 @@ A daily check-in organised in 15-day sprints.
 
 ## Financial Tracker
 
-A spending tracker built around monthly cycles that start on payday (the 27th by default).
+A simple monthly spending tracker. Months run from the 27th to the 26th.
 
-- Default budget of ₹49,000 a month across seven categories; change it any time under **Edit budgets**. Each new cycle starts with the previous cycle's budgets.
-- Spent, left in budget, **safe to spend per day**, and savings against income.
-- A pace line that says whether you are on track, and where you will end up at the current rate. Fixed costs such as rent are left out of pace and safe-per-day.
-- Daily spending chart, category progress bars, search and filters, tap-to-edit expenses.
-- CSV export, JSON backup and restore, and a 👁 button to blur amounts.
+- Default budget of ₹49,000 across seven categories: Rent + essentials, Groceries, Transport / Auto, Food + Zomato + Coffee, Social + Entertainment, Miscellaneous, Buffer. Tap **Edit** to change an amount; the next month starts with the same budget.
+- Spent, left, and how much you can spend per day for the rest of the month.
+- Add an expense in two taps (amount, category), tap one to edit it, × to delete.
+- CSV export, plus Backup and Restore.
 
 ## Install on Android
 
