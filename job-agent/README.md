@@ -6,12 +6,14 @@ picks the jobs to apply to first and writes a 4-week learning plan for your bigg
 
 It never logs in to LinkedIn or Naukri. It only reads the alert emails those sites already send you.
 
-```
-Gmail alerts ─► parse job cards ─► score vs config.json ─► SQLite (jobs.db)
-                                                    │
-                       skill demand over 30 days ◄──┘──► HTML digest ─► reports/ + email to you
-                                                               ▲
-                                        Claude coach (--coach) ┘
+```mermaid
+flowchart LR
+    gmail["Gmail alerts"] --> parse["Parse job cards"] --> score["Score vs config.json"] --> db[("SQLite (jobs.db)")]
+    db --> demand["Skill demand over 30 days"]
+    db --> digest["HTML digest"]
+    demand --> digest
+    coach["Claude coach (--coach)"] --> digest
+    digest --> out["reports/ + email to you"]
 ```
 
 ## 1. Create Gmail API credentials (one time, about 10 minutes)
