@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0e1118">
+<meta name="theme-color" content="#0c1512">
 <title>Financial Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{color-scheme:dark;--bg:#0e1118;--panel:#171c27;--panel2:#202737;--line:#2b3445;--text:#f2f5fb;--muted:#9aa6b8;--accent:#8bb7ff;--bad:#ff8585;--warn:#f0c674;--good:#7bd9ae}
+:root{color-scheme:dark;--bg:#0c1512;--panel:#14211c;--panel2:#1c2d26;--line:#294038;--text:#f1f6f2;--muted:#9db3a8;--accent:#f3c557;--bad:#ff8f80;--warn:#f0a95a;--good:#66d6a0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:640px;margin:auto;padding:16px 16px 40px}
@@ -21,33 +21,38 @@ h2{font-size:17px;margin:0}
 .small{color:var(--muted);font-size:12px}
 input,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px;background:var(--panel2);color:var(--text)}
 input{width:100%;min-width:0}
-button{cursor:pointer;background:#263957;border-color:#3b5276;font-weight:600}
-button.secondary{background:var(--panel2);border-color:var(--line);font-weight:500}
+button{cursor:pointer;background:var(--accent);border-color:var(--accent);color:#1d1703;font-weight:650}
+button.secondary{background:var(--panel2);border-color:var(--line);color:var(--text);font-weight:500}
 button.mini{padding:5px 11px;font-size:12px}
 label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
 .amt{font-variant-numeric:tabular-nums}
 .cyclenav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .cyclenav b{flex:1;text-align:center;font-size:15px}
-.cyclenav button{padding:7px 14px;background:var(--panel2);border-color:var(--line)}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.metric{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px}
-.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:20px;margin-top:3px}
+.cyclenav button{padding:7px 14px;background:var(--panel2);border-color:var(--line);color:var(--text)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{background:none;border:0;color:var(--muted);font-weight:600}.tabs button.on{background:var(--panel2);color:var(--accent)}
+.hero{background:linear-gradient(140deg,#1d3a2e,#14211c 70%)}
+.hero strong{display:block;font-size:36px;line-height:1.15;letter-spacing:-1px;margin:2px 0 4px}
+.tip{margin-top:10px;font-size:13px;color:var(--accent)}
+.line{padding:9px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}
+.check{width:100%;text-align:left;margin-top:10px}.check.on{border-color:var(--good);color:var(--good)}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.full{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:13px;padding:6px 11px;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
-.chip.on{background:#263957;border-color:var(--accent);color:var(--text)}
+.chip.on{background:#3a3417;border-color:var(--accent);color:var(--text)}
 .btns{display:flex;gap:8px}.btns button{flex:1}
 .cat{padding:9px 0;border-bottom:1px solid var(--line)}.cat:last-child{border:0}
-.prog{height:7px;background:#2a3241;border-radius:20px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%}
-.cat input{width:110px;padding:6px 8px;text-align:right}
+.prog{height:7px;background:#2a3f36;border-radius:20px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%}
+.cat input,.line input{width:120px;padding:6px 8px;text-align:right}
 .total{padding-top:10px;font-weight:600}
 .day{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;padding:12px 0 4px;border-bottom:1px solid var(--line)}
-.entry{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #222a38}
+.entry{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #20332b}
 .entry .info{flex:1;min-width:0;cursor:pointer}.entry .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-.entry.editing{background:#1d2840;border-radius:8px}
-.x{background:none;border:0;color:#6c7a93;font-size:20px;padding:2px 6px;font-weight:400}.x:hover{color:var(--bad)}
+.entry.editing{background:#2c2a16;border-radius:8px}
+.x{background:none;border:0;color:#7d958a;font-size:20px;padding:2px 6px;font-weight:400}.x:hover{color:var(--bad)}
 .empty{color:var(--muted);padding:10px 0}
 .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+[hidden]{display:none!important}
 #status{font-size:12px;color:var(--good);min-height:18px;margin-top:8px}
 .notice{color:var(--muted);font-size:12px;line-height:1.5}
 </style>
@@ -62,31 +67,57 @@ label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
  <button id="next" aria-label="Next month">›</button>
 </div>
 
-<div class="metrics">
- <div class="metric"><small>Spent</small><strong class="amt" id="spent">₹0</strong></div>
- <div class="metric"><small>Left</small><strong class="amt" id="left">₹0</strong></div>
- <div class="metric"><small>Per day left</small><strong class="amt" id="perday">—</strong></div>
+<div class="tabs">
+ <button id="tab-spend" class="on">Spend</button>
+ <button id="tab-plan">Plan</button>
 </div>
+
+<div id="view-spend">
+<section class="card hero">
+ <span class="small">Left to spend</span>
+ <strong class="amt" id="left">₹0</strong>
+ <span class="small amt" id="sub"></span>
+ <div class="prog"><i id="bar"></i></div>
+ <div class="tip" id="tip" hidden></div>
+</section>
 
 <section class="card">
  <h2 id="form-title">Add expense</h2>
  <div class="form">
   <div><label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="250"></div>
   <div><label for="date">Date</label><input id="date" type="date"></div>
-  <div class="full"><label>Category</label><div class="chips" id="chips"></div></div>
+  <div class="full"><label>Category</label><div class="chips" id="chips"></div><div class="small amt" id="catleft" style="margin-top:7px"></div></div>
   <div class="full"><label for="note">Note (optional)</label><input id="note" maxlength="100" placeholder="e.g. Auto to office"></div>
   <div class="full btns"><button id="save">Add expense</button><button class="secondary" id="cancel" hidden>Cancel</button></div>
  </div>
 </section>
 
 <section class="card">
- <div class="row"><h2>Budget</h2><button class="secondary mini" id="edit">Edit</button></div>
- <div id="budget"></div>
+ <div class="row"><h2>Expenses</h2><span class="small" id="count"></span></div>
+ <div id="list"></div>
+</section>
+</div>
+
+<div id="view-plan" hidden>
+<section class="card">
+ <div class="row"><h2>Monthly plan</h2><button class="secondary mini" id="edit">Edit</button></div>
+ <div id="money"></div>
+</section>
+
+<section class="card" id="fund-card">
+ <h2>Emergency fund</h2>
+ <div id="fund"></div>
+</section>
+
+<section class="card" id="sip-card">
+ <h2>SIP</h2>
+ <div id="sip"></div>
 </section>
 
 <section class="card">
- <div class="row"><h2>Expenses</h2><span class="small" id="count"></span></div>
- <div id="list"></div>
+ <h2>Expense budget</h2>
+ <div id="budget"></div>
+ <button id="save-plan" style="width:100%;margin-top:10px" hidden>Save plan</button>
 </section>
 
 <div class="actions">
@@ -96,8 +127,9 @@ label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
 </div>
 <button id="install" hidden style="width:100%;margin-top:8px">Install app</button>
 <input id="file" type="file" accept="application/json,.json" hidden>
+<p class="notice">Months run from the 27th to the 26th. Everything stays on this device only; tap Backup every week or two.</p>
+</div>
 <div id="status" role="status"></div>
-<p class="notice">Months run from the 27th to the 26th. Your entries stay on this device only; tap Backup every week or two. Tap an expense to edit it.</p>
 </main>
 
 <script>
@@ -105,7 +137,7 @@ const $=id=>document.getElementById(id);
 const KEY='ledger-v2', OLD_KEY='ledger_cycle_2026_11_27_v1', DAY=864e5, CYCLE_DAY=27;
 const BUDGET={'Rent + essentials':22400,'Groceries':7500,'Transport / Auto':4000,'Food + Zomato + Coffee':3000,'Social + Entertainment':4000,'Miscellaneous':2500,'Buffer':5600}; // ₹49,000
 const CATS=Object.keys(BUDGET);
-let S, view, editingId=null, editBudget=false, formCat=CATS[1];
+let S, view, editingId=null, editPlan=false, formCat=CATS[1];
 
 /* storage, with a memory fallback if the browser blocks it */
 const mem={};let storageOK=true;
@@ -131,6 +163,23 @@ function budgetsFor(start){
  const keys=Object.keys(S.cycles).sort(), prev=keys.filter(k=>k<start).pop()||keys.find(k=>k>start);
  return {...(prev?S.cycles[prev].budgets:BUDGET)};
 }
+const PLAN=['income','ef','sip']; // monthly pay, emergency fund transfer, SIP. Typed in or restored from a file, never built in.
+function planFor(start){ // this month's figures, else the latest earlier month's
+ const k=Object.keys(S.cycles).filter(k=>k<=start&&PLAN.some(p=>S.cycles[k][p]!=null)).sort().pop(), c=k?S.cycles[k]:{};
+ return Object.fromEntries(PLAN.map(p=>[p,+c[p]||0]));
+}
+function own(start){ // give a month its own copy before changing it, and keep earlier months as they were
+ if(!S.cycles[start]){
+  const b=budgetsFor(start), prev=shift(start,-1);
+  if(!Object.keys(S.cycles).some(k=>k<start))S.cycles[prev]={budgets:budgetsFor(prev)};
+  S.cycles[start]={budgets:b,...planFor(start)};
+ }
+ return S.cycles[start];
+}
+const moved=()=>Object.values(S.cycles).reduce((s,c)=>s+(+c.efPaid||0),0);
+const fundNow=()=>(+S.fund.opening||0)+moved();
+const total=b=>Object.values(b).reduce((s,v)=>s+(+v||0),0);
+const num=v=>Math.max(0,Math.round(+v||0));
 const catsFor=start=>[...new Set([...CATS,...inCycle(start).map(e=>e.category)])];
 
 /* load / save (same data as the earlier version, so nothing is lost) */
@@ -141,8 +190,9 @@ function load(){
   let old=null;try{old=JSON.parse(store.get(OLD_KEY)||'null')}catch(e){}
   if(old&&Array.isArray(old.entries)){importOld(old);persist()}
  }
- S.cycles=S.cycles||{};
+ S.cycles=S.cycles||{};fixFund();
 }
+function fixFund(){S.fund={opening:0,months:6,...(S.fund||{})}}
 function importOld(d){
  const ids=new Set(S.entries.map(e=>e.id));let n=0;
  (d.entries||[]).forEach(e=>{if(e&&e.date&&!ids.has(e.id)){S.entries.push({id:e.id||Date.now()+Math.random(),date:e.date,category:e.category,note:e.note||'',amount:+e.amount||0});n++}});
@@ -152,36 +202,63 @@ function persist(){store.set(KEY,JSON.stringify(S))}
 function save(msg){persist();$('status').textContent=storageOK?(msg||''):'Storage is blocked here: changes last until you close the tab. Tap Backup.';render()}
 
 /* render */
+function tipFor(start,ents,b,spent,left,daysLeft){
+ const now=today(),len=Math.round((toT(cycleEnd(start))-toT(start))/DAY)+1;
+ if(start!==cycleStart(now))return '';
+ const last=ents.map(e=>e.date).filter(d=>d<=now).sort().pop()||addDays(start,-1), gap=Math.round((toT(now)-toT(last))/DAY);
+ if(gap>=3&&S.entries.length)return `Nothing logged for ${gap} days. Add what you missed so the numbers are right.`;
+ if(left<0)return `Over budget by ${money(-left)}.`;
+ const gone=(len-daysLeft+1)/len;
+ const hot=CATS.slice(1).map(c=>({c,s:sum(ents.filter(e=>e.category===c)),b:+b[c]||0})).filter(x=>x.b&&x.s/x.b>gone+.15).sort((a,z)=>z.s/z.b-a.s/a.b)[0]; // rent is paid at once, so it is skipped
+ return hot?`${hot.c}: ${Math.round(hot.s/hot.b*100)}% used, ${daysLeft} days to go.`:'';
+}
+const bar=(pct,color)=>`<div class="prog"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${color}"></i></div>`;
+const line=(l,v)=>`<div class="row line"><span>${l}</span><span class="amt">${v}</span></div>`;
+const field=(id,l,v)=>`<div class="row line"><label for="${id}" style="margin:0;font-size:14px">${l}</label><input id="${id}" type="number" min="0" inputmode="numeric" value="${+v||0}"></div>`;
+function paidButton(box,key,amt,text){
+ const paid=S.cycles[view]&&S.cycles[view][key+'Paid'];
+ if(!amt&&!paid)return;
+ const x=document.createElement('button');x.className='secondary check'+(paid?' on':'');x.textContent=paid?`✓ ${money(paid)} ${text} this month`:`Mark ${money(amt)} ${text}`;
+ x.onclick=()=>{const c=own(view);if(paid)delete c[key+'Paid'];else c[key+'Paid']=amt;save(paid?'Unmarked':'Marked as done')};box.append(x);
+}
+function renderPlan(start,ents,b,cats){
+ const p=planFor(start), exp=total(b), free=p.income-exp-p.ef-p.sip, have=fundNow(), months=+S.fund.months||6, goal=exp*months;
+ $('edit').textContent=editPlan?'Cancel':'Edit';$('save-plan').hidden=!editPlan;$('fund-card').hidden=$('sip-card').hidden=editPlan;
+ $('money').innerHTML=editPlan
+  ?field('p-income','Monthly income',p.income)+field('p-ef','To emergency fund each month',p.ef)+field('p-sip','To SIP each month',p.sip)+field('p-have','Emergency fund balance now',have)+field('p-months','Emergency fund goal (months of expenses)',months)
+  :p.income?line('Income',money(p.income))+line('Expenses',money(exp))+line('Emergency fund',money(p.ef))+line('SIP',money(p.sip))+(free?line(free>0?'Not assigned':'Over your income',`<span style="color:var(--${free>0?'warn':'bad'})">${money(Math.abs(free))}</span>`):'')
+  :'<div class="empty">Tap Edit to enter your income, emergency fund and SIP.</div>';
+ if(!editPlan){
+  const gap=Math.max(0,goal-have), n=p.ef?Math.ceil(gap/p.ef):0;
+  $('fund').innerHTML=`<div class="row" style="margin-top:8px"><b class="amt">${money(have)}</b><span class="small amt">goal ${money(goal)} · ${months} months</span></div>${bar(goal?have/goal*100:0,'var(--good)')}<div class="small" style="margin-top:7px">${!gap?'Goal reached.':n?`About ${n} more ${n===1?'month':'months'} at ${money(p.ef)} a month.`:'Set a monthly amount to see when you reach the goal.'}</div>`;
+  paidButton($('fund'),'ef',p.ef,'moved');
+  const put=Object.values(S.cycles).reduce((s,c)=>s+(+c.sipPaid||0),0);
+  $('sip').innerHTML=`<div class="row" style="margin-top:8px"><b class="amt">${money(p.sip)} a month</b><span class="small amt">${money(put)} invested since tracking</span></div>`;
+  paidButton($('sip'),'sip',p.sip,'invested');
+ }
+ $('budget').innerHTML=cats.map((c,i)=>{
+  if(editPlan)return `<div class="cat row"><label for="b-${i}" style="margin:0;font-size:14px">${esc(c)}</label><input id="b-${i}" type="number" min="0" inputmode="numeric" value="${+b[c]||0}"></div>`;
+  const s=sum(ents.filter(e=>e.category===c)), bb=+b[c]||0, pct=bb?s/bb*100:(s?100:0);
+  return `<div class="cat"><div class="row"><span>${esc(c)}</span><span class="amt">${money(s)} <span class="small">/ ${money(bb)}</span></span></div>${bar(pct,pct>100?'var(--bad)':pct>85?'var(--warn)':'var(--accent)')}</div>`;
+ }).join('')+(editPlan?'':`<div class="row total"><span>Total</span><span class="amt">${money(sum(ents))} <span class="small">/ ${money(exp)}</span></span></div>`);
+}
 function render(){
  const start=view,end=cycleEnd(start),now=today(),ents=inCycle(start),b=budgetsFor(start),cats=catsFor(start);
- const total=cats.reduce((s,c)=>s+(+b[c]||0),0), spent=sum(ents), left=total-spent;
+ const all=total(b), spent=sum(ents), left=all-spent;
  const daysLeft=now>end?0:now<start?Math.round((toT(end)-toT(start))/DAY)+1:Math.round((toT(end)-toT(now))/DAY)+1;
  $('cycle').textContent=`${fmt(start)} – ${fmt(end,{day:'numeric',month:'short',year:'numeric'})}`;
- $('spent').textContent=money(spent);
- $('left').textContent=money(left);$('left').style.color=left<0?'var(--bad)':'var(--good)';
- $('perday').textContent=daysLeft?money(Math.max(0,left)/daysLeft):'—';
+ $('left').textContent=money(left);$('left').style.color=left<0?'var(--bad)':'var(--text)';
+ $('sub').textContent=`${money(spent)} of ${money(all)} spent`+(daysLeft&&left>0?` · ${money(left/daysLeft)} a day for ${daysLeft} ${daysLeft===1?'day':'days'}`:'');
+ $('bar').style.width=(all?Math.min(100,spent/all*100):0)+'%';$('bar').style.background=left<0?'var(--bad)':'var(--accent)';
+ const tip=tipFor(start,ents,b,spent,left,daysLeft);$('tip').textContent=tip;$('tip').hidden=!tip;
 
  // category chips
  $('chips').innerHTML='';
  CATS.forEach(c=>{const x=document.createElement('button');x.type='button';x.className='chip'+(c===formCat?' on':'');x.textContent=c;x.onclick=()=>{formCat=c;render()};$('chips').append(x)});
+ const cl=(+b[formCat]||0)-sum(ents.filter(e=>e.category===formCat));
+ $('catleft').textContent=cl<0?`${formCat}: over by ${money(-cl)}`:`${formCat}: ${money(cl)} left`;
 
- // budget
- $('edit').textContent=editBudget?'Done':'Edit';
- const box=$('budget');box.innerHTML='';
- cats.forEach(c=>{
-  const s=sum(ents.filter(e=>e.category===c)), bb=+b[c]||0, pct=bb?s/bb*100:(s?100:0);
-  const color=pct>100?'var(--bad)':pct>85?'var(--warn)':'var(--accent)';
-  const row=document.createElement('div');row.className='cat';
-  if(editBudget){
-   row.innerHTML=`<div class="row"><span>${esc(c)}</span><input type="number" min="0" step="100" inputmode="decimal" aria-label="Budget for ${esc(c)}"></div>`;
-   const inp=row.querySelector('input');inp.value=bb;
-   inp.onchange=()=>{if(!S.cycles[start])S.cycles[start]={budgets:budgetsFor(start)};S.cycles[start].budgets[c]=Math.max(0,Math.round(+inp.value||0));save('Budget saved')};
-  }else{
-   row.innerHTML=`<div class="row"><span>${esc(c)}</span><span class="amt">${money(s)} <span class="small">/ ${money(bb)}</span></span></div><div class="prog"><i style="width:${Math.min(100,pct)}%;background:${color}"></i></div>`;
-  }
-  box.append(row);
- });
- const t=document.createElement('div');t.className='row total';t.innerHTML=`<span>Total</span><span class="amt">${money(spent)} <span class="small">/ ${money(total)}</span></span>`;box.append(t);
+ renderPlan(start,ents,b,cats);
 
  // expenses
  const list=ents.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
@@ -212,9 +289,18 @@ $('save').onclick=()=>{
 };
 ['amount','note'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('save').click()}));
 $('cancel').onclick=()=>{resetForm();render()};
-$('prev').onclick=()=>{view=shift(view,-1);render()};
-$('next').onclick=()=>{view=shift(view,1);render()};
-$('edit').onclick=()=>{editBudget=!editBudget;render()};
+$('prev').onclick=()=>{view=shift(view,-1);editPlan=false;render()};
+$('next').onclick=()=>{view=shift(view,1);editPlan=false;render()};
+$('edit').onclick=()=>{editPlan=!editPlan;render()};
+$('save-plan').onclick=()=>{
+ const c=own(view);
+ PLAN.forEach(k=>c[k]=num($('p-'+k).value));
+ catsFor(view).forEach((k,i)=>c.budgets[k]=num($('b-'+i).value));
+ S.fund={opening:num($('p-have').value)-moved(),months:num($('p-months').value)||6};
+ editPlan=false;save('Plan saved');
+};
+function showTab(t){['spend','plan'].forEach(k=>{$('view-'+k).hidden=k!==t;$('tab-'+k).classList.toggle('on',k===t)});scrollTo(0,0)}
+$('tab-spend').onclick=()=>showTab('spend');$('tab-plan').onclick=()=>showTab('plan');
 
 /* export, backup, restore */
 function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
@@ -225,8 +311,17 @@ $('restore').onclick=()=>$('file').click();
 $('file').onchange=async ev=>{
  const f=ev.target.files[0];if(!f)return;
  try{
-  const d=JSON.parse(await f.text());if(!Array.isArray(d.entries))throw 0;
-  if(d.cycles){if(!confirm(`Replace everything here with this backup (${d.entries.length} expenses)?`))return;S={app:'Financial Tracker',version:2,entries:d.entries,cycles:d.cycles};save('Backup restored')}
+  const d=JSON.parse(await f.text());
+  if(d.type==='plan'){ // sets one month's plan; expenses and other months are left alone
+   if(!/^\d{4}-\d\d-\d\d$/.test(d.start)||!d.budgets)throw 0;
+   const start=cycleStart(d.start);
+   if(!confirm(`Set the plan from ${fmt(start)}? Your expenses are kept.`))return;
+   const c=own(start);PLAN.forEach(k=>c[k]=num(d[k]));c.budgets=Object.fromEntries(Object.entries(d.budgets).map(([k,v])=>[k,num(v)]));
+   if(d.months)S.fund.months=num(d.months)||6;
+   view=start;editPlan=false;save('Plan added');showTab('plan');return;
+  }
+  if(!Array.isArray(d.entries))throw 0;
+  if(d.cycles){if(!confirm(`Replace everything here with this backup (${d.entries.length} expenses)?`))return;S={app:'Financial Tracker',version:2,entries:d.entries,cycles:d.cycles,fund:d.fund||S.fund};fixFund();editPlan=false;save('Backup restored')}
   else{if(!confirm(`Add ${d.entries.length} expenses from this older backup? Expenses already here are kept.`))return;const n=importOld(d);save(`Added ${n} expenses`)}
  }catch(e){alert('That backup file could not be read.')}
  finally{ev.target.value=''}

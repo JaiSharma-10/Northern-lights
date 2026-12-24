@@ -7,7 +7,7 @@ Personal operating system for continuous improvement — career, fitness, learni
 | | What it is | Open | Code |
 |---|---|---|---|
 | **Daily Tracker** | Short sprints for study, projects and habits | [Open app](https://jaisharma-10.github.io/Northern-lights/daily-tracker/) | [`daily-tracker/`](daily-tracker/) |
-| **Financial Tracker** | Simple monthly spending against a ₹49,000 budget | [Open app](https://jaisharma-10.github.io/Northern-lights/financial-tracker/) | [`financial-tracker/`](financial-tracker/) |
+| **Financial Tracker** | Monthly expenses, emergency fund and SIP | [Open app](https://jaisharma-10.github.io/Northern-lights/financial-tracker/) | [`financial-tracker/`](financial-tracker/) |
 | **job-agent** | Ranks LinkedIn and Naukri job alerts from Gmail | Runs on a laptop | [`job-agent/`](job-agent/) |
 
 ## Daily Tracker
@@ -37,10 +37,11 @@ A daily check-in built around short sprints: 15 days by default, or any length f
 
 ## Financial Tracker
 
-A simple monthly spending tracker. Months run from the 27th to the 26th.
+A simple monthly money tracker. Months run from the 27th to the 26th. It has two tabs.
 
-- Default budget of ₹49,000 across seven categories: Rent + essentials, Groceries, Transport / Auto, Food + Zomato + Coffee, Social + Entertainment, Miscellaneous, Buffer. Tap **Edit** to change an amount; the next month starts with the same budget.
-- Spent, left, and how much you can spend per day for the rest of the month.
+- **Spend:** what is left this month and per day, one reminder when something needs attention, and the expense list.
+- **Plan:** income split into expenses, emergency fund and SIP. Mark each transfer when it is done, and see how many months remain to the emergency fund goal (6 months of expenses by default). These figures start empty and stay on the device.
+- Default expense budget of ₹49,000 across seven categories: Rent + essentials, Groceries, Transport / Auto, Food + Zomato + Coffee, Social + Entertainment, Miscellaneous, Buffer. Tap **Plan → Edit** to change an amount; the next month starts with the same budget.
 - Add an expense in two taps (amount, category), tap one to edit it, × to delete.
 - CSV export, plus Backup and Restore.
 
