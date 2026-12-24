@@ -6,18 +6,19 @@ Personal operating system for continuous improvement — career, fitness, learni
 
 | | What it is | Open | Code |
 |---|---|---|---|
-| **Daily Tracker** | 15-day sprints for study, projects and habits | [Open app](https://jaisharma-10.github.io/Northern-lights/daily-tracker/) | [`daily-tracker/`](daily-tracker/) |
+| **Daily Tracker** | Short sprints for study, projects and habits | [Open app](https://jaisharma-10.github.io/Northern-lights/daily-tracker/) | [`daily-tracker/`](daily-tracker/) |
 | **Financial Tracker** | Simple monthly spending against a ₹49,000 budget | [Open app](https://jaisharma-10.github.io/Northern-lights/financial-tracker/) | [`financial-tracker/`](financial-tracker/) |
 | **job-agent** | Ranks LinkedIn and Naukri job alerts from Gmail | Runs on a laptop | [`job-agent/`](job-agent/) |
 
 ## Daily Tracker
 
-A daily check-in organised in 15-day sprints.
+A daily check-in with two tabs, **Day** and **Sprint**, organised in sprints (15 days by default, or any length from 1 to 31).
 
 - Six focus tracks: Gym, DE concepts & interview (dbt, Snowflake, Databricks, SQL, Python), DE project (AWS lakehouse), DE questions (SQL / Python counters), Office POC, and AI / Claude for data engineering.
 - Optional activities (Reading, Editing, Going out, Training / class, plus your own), and a quick note for each day.
-- Sprint view: a 15-day grid, consistency %, a streak of good days (4+ of 6 tracks), question totals, focused time and topic coverage.
-- Sprint goals and a sprint review for day 15.
+- Sprint view: a day-by-day grid, consistency %, a streak of good days (4+ of 6 tracks), question totals, focused time (gym excluded).
+- Sprint theme, a plan for each day, goals with steps, outcome targets with progress bars, and a sprint review.
+- A job applications counter, and an optional annual review.
 
 ## Financial Tracker
 

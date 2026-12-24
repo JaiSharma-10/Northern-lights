@@ -3,56 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111318">
-<title>Daily Tracker — 15-day sprints</title>
+<meta name="theme-color" content="#0b1020">
+<title>Daily Tracker — sprints</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{color-scheme:dark;--bg:#111318;--panel:#191d26;--panel2:#11151d;--line:#303642;--text:#edf0f5;--muted:#929baa;--accent:#d6a36c;--green:#8fbd9c;--dim:#262c38}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141b30;--panel2:#0e1426;--line:#2a3554;--text:#eaf0fb;--muted:#94a1bd;--accent:#a99bff;--green:#4fd8b4;--dim:#212a45}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(90% 260px at 15% 0,#4fd8b426,transparent),radial-gradient(80% 300px at 90% 0,#a99bff2b,transparent),var(--bg);background-repeat:no-repeat;color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:660px;margin:auto;padding:24px 18px 48px}
 header{margin-bottom:16px}
-h1{font-size:25px;letter-spacing:-.5px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
+h1{font-size:25px;letter-spacing:-.5px;margin:0 0 4px;width:fit-content;background:linear-gradient(90deg,var(--green),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);font-size:14px}
 section{margin-top:22px}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
 h2{font-size:17px;margin:0;font-weight:650}.hint{font-size:12px;color:var(--muted)}
 .group{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
-button{border:1px solid var(--line);border-radius:9px;background:#252c38;color:var(--text);padding:9px 12px;font:inherit;cursor:pointer}
-button:hover{border-color:#4a5263}
-button.primary{background:var(--accent);color:#1b1712;border-color:var(--accent);font-weight:650}
+button{border:1px solid var(--line);border-radius:9px;background:#1f2945;color:var(--text);padding:9px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:#53628f}
+button.primary{background:var(--accent);color:#130f2b;border-color:var(--accent);font-weight:650}
 input,select,textarea{font:inherit;color:var(--text)}
 /* day nav */
 .daynav{display:flex;gap:8px;align-items:center}
 .daynav input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);padding:11px;border-radius:12px}
 .daynav button{padding:10px 13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.tabs button{border:0;background:none;color:var(--muted);font-weight:600}.tabs button.on{background:#1f2945;color:var(--text)}
+[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .chip{font-size:14px;padding:8px 14px}
+.jobs{border-top:1px solid var(--line);justify-content:space-between}.jobs .counter{margin:0}
 /* sprint card */
 .sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
 .sp-name{font-size:20px;font-weight:700;letter-spacing:-.3px}.sp-dates{font-size:13px;color:var(--muted)}
 .sp-day{text-align:right;font-size:13px;color:var(--muted)}.sp-day b{display:block;font-size:22px;color:var(--accent)}
-.bar{height:6px;background:var(--dim);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
-.grid{display:grid;grid-template-columns:62px repeat(15,minmax(0,1fr)) 34px;gap:3px;align-items:center;font-size:11px}
+.bar{height:6px;background:var(--dim);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--accent));transition:width .3s}
+.grid{display:grid;grid-template-columns:62px repeat(var(--len,15),minmax(0,1fr)) 34px;gap:3px;align-items:center;font-size:11px}
 .grid .rl{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid .rc{color:var(--muted);text-align:right}
-.grid .dn{text-align:center;color:#6c7483;font-size:10px}
+.grid .dn{text-align:center;color:#7c89a8;font-size:10px}
 .grid .dn.today{color:var(--accent);font-weight:700}
 .cell{aspect-ratio:1;border-radius:4px;background:var(--dim);border:0;padding:0;min-width:0}
+.grid.short .cell{aspect-ratio:auto;height:26px}
 .cell.on{background:var(--green)}
 .cell.future{opacity:.35}
 .cell.today{outline:1.5px solid var(--accent);outline-offset:1px}
 .cell.sel{box-shadow:inset 0 0 0 2px #fff}
-.cell.s1{background:#3a4a40}.cell.s2{background:#4f6b58}.cell.s3{background:#6b937a}.cell.s4{background:var(--green)}
+.cell.s1{background:#1c4149}.cell.s2{background:#286b6b}.cell.s3{background:#3a9f8d}.cell.s4{background:var(--green)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 10px}
 .stat b{display:block;font-size:19px}.stat span{font-size:11.5px;color:var(--muted)}
-.topics{margin-top:10px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
-.topics span{border:1px solid var(--line);border-radius:99px;padding:2px 9px}.topics span b{color:var(--text);font-weight:600}
-@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:48px repeat(15,minmax(0,1fr)) 28px;gap:2px}}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:48px repeat(var(--len,15),minmax(0,1fr)) 28px;gap:2px}}
+/* sprint theme, targets, day plan, annual review */
+.theme{font-size:14px;margin-bottom:12px}.theme small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.target{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;justify-content:space-between}
+.target b{display:block;font-size:17px;color:var(--text)}.target b.hit{color:var(--green)}.target .bar{height:4px;margin:8px 0 0}
+.steps{margin:0;padding:0 14px 12px 49px;font-size:14px;color:var(--text)}.steps summary{color:var(--muted);font-size:13px;padding:2px 0}.steps .step{display:flex;gap:9px;align-items:center;padding:4px 0}
+.steps .step label{flex:1;min-width:0;cursor:pointer}.steps .step.done label{color:var(--muted);text-decoration:line-through}
+.steps input[type=checkbox]{width:18px;height:18px;flex-basis:18px}.steps input[type=checkbox]:checked:after{font-size:13px}
+.steps .success{color:var(--muted);font-size:12.5px;padding:4px 0}.steps .chip{margin-top:4px}
+.field{display:block;font-size:12px;color:var(--muted)}
+.field input,.field textarea{display:block;width:100%;margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:15px}
+.planbox{display:grid;gap:10px}.planrow{display:flex;gap:10px;font-size:13.5px;padding:9px 14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.planrow:last-child{border-bottom:0}.planrow b{flex:0 0 52px;color:var(--accent);font-weight:600}.planrow.sel{background:#1e2745}.planrow small{display:block;color:var(--muted)}
+details .card h3{font-size:15px;margin:6px 0 0;color:var(--text)}
+.tl{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--text)}
+.numgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* rows */
 .trow{border-bottom:1px solid var(--line)}.trow:last-child{border-bottom:0}
 .item{display:flex;align-items:center;gap:13px;padding:14px;min-height:58px}
-input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;border:1.5px solid #687181;border-radius:6px;margin:0;display:grid;place-content:center;cursor:pointer}
+input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;border:1.5px solid #6d7ba3;border-radius:6px;margin:0;display:grid;place-content:center;cursor:pointer}
 input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
 input[type=checkbox]:checked:after{content:"✓";color:#111;font-size:16px;font-weight:800}
 .item label{flex:1;cursor:pointer;min-width:0}
@@ -62,12 +82,12 @@ input[type=checkbox]:checked:after{content:"✓";color:#111;font-size:16px;font-
 .mins{width:66px;flex:0 0 66px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 8px;text-align:right}
 .extra{padding:0 14px 13px 49px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip{font-size:12.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted)}
-.chip.on{background:#2c3a33;border-color:var(--green);color:var(--text)}
+.chip.on{background:#16383f;border-color:var(--green);color:var(--text)}
 .counter{display:flex;align-items:center;gap:6px;margin-right:12px;font-size:13px;color:var(--muted)}
 .counter button{padding:3px 10px;font-size:15px;line-height:1.2}
 .counter b{min-width:22px;text-align:center;color:var(--text);font-size:15px}
-.del{background:none;border:0;color:#6c7483;padding:4px 6px;font-size:18px;line-height:1}
-.del:hover{color:#e08a8a}
+.del{background:none;border:0;color:#7c89a8;padding:4px 6px;font-size:18px;line-height:1}
+.del:hover{color:#ff8fa3}
 .addrow{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .addrow input,.addrow select{min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px}
 .addrow input{flex:1}
@@ -86,10 +106,7 @@ footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5}
 </head>
 <body>
 <main>
-<header>
- <h1>Daily Tracker</h1>
- <div class="sub">15-day sprints. Show up daily, review every cycle.</div>
-</header>
+<header><h1>Daily Tracker</h1></header>
 
 <div class="daynav">
  <button id="prev" aria-label="Previous day">‹</button>
@@ -97,81 +114,85 @@ footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5}
  <button id="next" aria-label="Next day">›</button>
  <button id="today">Today</button>
 </div>
+<div class="tabs"><button type="button" id="tab-day" aria-controls="view-day">Day</button><button type="button" id="tab-sprint" aria-controls="view-sprint">Sprint</button></div>
 
-<!-- Sprint overview -->
-<section>
- <div class="card">
+<!-- What you use every day -->
+<div id="view-day">
+ <section class="card planbox">
+  <label class="field">Main focus<input id="plan-focus" maxlength="80" placeholder="One main thing"></label>
+  <label class="field">Done when<input id="plan-out" maxlength="120" placeholder="What will exist by tonight?"></label>
+ </section>
+ <section>
+  <div class="group">
+   <div id="tracks"></div>
+   <div class="item jobs"><span>Job applications</span><div class="counter"><button type="button" id="jobs-minus" aria-label="One less application">−</button><b data-count="jobs">0</b><button type="button" id="jobs-plus" aria-label="One more application">+</button></div></div>
+  </div>
+  <div class="progress" id="progress"></div>
+ </section>
+ <section>
+  <div class="section-title"><h2>Also did</h2></div>
+  <div class="chips" id="optional-list"></div>
+ </section>
+ <section><textarea class="notes" id="notes" aria-label="Note" placeholder="Note: what did I do? What's the next small step?"></textarea></section>
+</div>
+
+<!-- Goals and progress -->
+<div id="view-sprint" hidden>
+ <section class="card">
   <div class="sp-top">
    <div><div class="sp-name" id="sp-name">Sprint 1</div><div class="sp-dates" id="sp-dates"></div></div>
-   <div class="sp-day"><b id="sp-day">Day 1</b>of 15</div>
+   <div class="sp-day"><b id="sp-day">Day 1</b>of <span id="sp-len">15</span></div>
   </div>
+  <div class="theme" id="theme" hidden></div>
   <div class="bar"><i id="sp-bar" style="width:0"></i></div>
   <div class="grid" id="grid"></div>
   <div class="stats">
    <div class="stat"><b id="st-show">0%</b><span>Consistency</span></div>
-   <div class="stat"><b id="st-streak">0</b><span>Day streak (4+ of 6)</span></div>
-   <div class="stat"><b id="st-q">0</b><span id="st-q-sub">SQL · Python Qs</span></div>
-   <div class="stat"><b id="st-hrs">0h</b><span>Focused time</span></div>
+   <div class="stat"><b id="st-streak">0</b><span>Good-day streak</span></div>
+   <div class="stat"><b id="st-q">0</b><span>SQL · Python</span></div>
+   <div class="stat"><b id="st-hrs">0h</b><span>Focus (no gym)</span></div>
   </div>
-  <div class="topics" id="topics"></div>
- </div>
-</section>
-
-<!-- Sprint goals -->
-<section>
- <div class="section-title"><h2>Sprint goals</h2><span class="hint" id="goal-count">0 of 0 done</span></div>
- <div class="group">
-  <div id="goals"></div>
-  <div class="addrow">
-   <input id="goal-text" maxlength="90" placeholder="e.g. Finish Week 1 of the lakehouse plan">
-   <select id="goal-track" aria-label="Goal track"></select>
-   <button id="goal-add">Add</button>
+ </section>
+ <section>
+  <div class="section-title"><h2>Goals</h2><span class="hint" id="goal-count"></span></div>
+  <div class="group">
+   <div id="goals"></div>
+   <div class="addrow"><input id="goal-text" maxlength="90" placeholder="Add a goal"><select id="goal-track" aria-label="Goal track"></select><button id="goal-add">Add</button></div>
   </div>
- </div>
-</section>
-
-<!-- Daily tracks -->
-<section>
- <div class="section-title"><h2>Today's focus</h2><span class="hint">Tick it · minutes optional</span></div>
- <div class="group" id="tracks"></div>
- <div class="progress" id="progress"></div>
-</section>
-
-<section>
- <div class="section-title"><h2>Other activities</h2><span class="hint">Optional</span></div>
- <div class="group">
-  <div id="optional-list"></div>
-  <div class="addrow"><input id="new-optional" maxlength="35" placeholder="Add an optional activity"><button id="add">Add</button></div>
- </div>
-</section>
-
-<section>
- <div class="section-title"><h2>Quick note</h2><span class="hint">Optional</span></div>
- <textarea class="notes" id="notes" placeholder="What did I do? What is the next small step?"></textarea>
-</section>
-
-<section>
- <div class="section-title"><h2>Sprint review</h2><span class="hint">Fill on day 15</span></div>
- <textarea class="notes" id="retro" placeholder="What worked? What slipped? One thing to change next sprint."></textarea>
-</section>
-
-<details>
- <summary>Sprint settings</summary>
- <div class="card">
-  <label>Sprint 1 started on <input type="date" id="sp-start"></label>
-  <div class="hint">Every sprint is 15 days counted from this date. Goals and reviews belong to the sprint's start date, so changing this hides (but keeps) old goals.</div>
- </div>
-</details>
-
-<div class="actions">
- <button id="export">Export backup</button>
- <button id="import">Import backup</button>
- <button id="clear">Clear this day</button>
- <button id="install" class="primary" hidden>Install app</button>
- <input type="file" id="file" accept="application/json" hidden>
+ </section>
+ <section id="targets-sec" hidden>
+  <div class="section-title"><h2>Targets</h2><span class="hint" id="target-count"></span></div>
+  <div class="targets" id="targets"></div>
+ </section>
+ <section>
+  <div class="section-title"><h2>Review</h2><span class="hint">Fill on the last day</span></div>
+  <textarea class="notes" id="retro" aria-label="Sprint review" placeholder="What worked? What slipped? One thing to change next sprint."></textarea>
+ </section>
+ <details><summary>Day-by-day plan</summary><div class="group" id="plan-list" style="margin-top:10px"></div></details>
+ <details id="annual" hidden><summary id="annual-title"></summary><div class="card" id="annual-body"></div></details>
+ <details>
+  <summary>Settings and backup</summary>
+  <div class="card">
+   <div class="actions" style="margin:0">
+    <button id="export">Export backup</button><button id="import">Import backup</button><button id="clear">Clear this day</button>
+    <input type="file" id="file" accept="application/json" hidden>
+   </div>
+   <label class="field">Sprint theme<input id="sp-theme" maxlength="120"></label>
+   <div class="numgrid">
+    <label class="field">Days in this sprint<input id="sp-length" type="number" min="1" max="31" inputmode="numeric"></label>
+    <label class="field">Sprint 1 started on<input type="date" id="sp-start"></label>
+   </div>
+   <div class="hint">Changing either one moves later sprints. Their old goals are hidden, not deleted.</div>
+   <h3>Targets for this sprint</h3>
+   <div class="numgrid" id="target-edit"></div>
+   <h3>Your own activities</h3>
+   <div id="optional-edit"></div>
+   <div class="hint">Your log is saved only in this browser. Clearing site data wipes it, so export a backup weekly.</div>
+  </div>
+ </details>
 </div>
+<button id="install" class="primary" style="margin-top:18px" hidden>Install app</button>
 <div id="status" role="status"></div>
-<footer>Saved in this browser on this device, never uploaded. Works offline once opened from its web address. Clearing the browser's site data wipes the log, so export a backup weekly. Each browser and web address keeps its own separate log: use Export / Import to move it. Old Daily Log backup files can be imported too.</footer>
 </main>
 
 <script>
@@ -179,11 +200,17 @@ const $=id=>document.getElementById(id);
 const KEY='daily-log-sprint-v2', OLD_KEY='daily-log-minimal-v1', LEN=15, DAY=864e5, GOOD=4;
 const TRACKS=[
  {id:'gym',name:'Gym / movement',short:'Gym',tag:'Health'},
- {id:'concepts',name:'DE concepts & interview',sub:'dbt · Snowflake · Databricks · SQL · Python',short:'Concepts',tag:'Learn',topics:true},
- {id:'project',name:'DE project — AWS lakehouse',sub:'S3 · Lambda · Glue · Snowflake · GitHub',short:'Project',tag:'Build'},
- {id:'questions',name:'DE questions',sub:'SQL · Python practice',short:'Questions',tag:'Practice',counts:true},
- {id:'poc',name:'Office POC',sub:'Work proof of concept',short:'Office POC',tag:'Work'},
- {id:'ai',name:'AI / Claude for DE',sub:'Agentic workflows · MCP · automation',short:'AI agents',tag:'Explore'}
+ {id:'concepts',name:'DE concepts & interview',short:'Concepts',tag:'Learn',topics:true},
+ {id:'project',name:'DE project — AWS lakehouse',short:'Project',tag:'Build'},
+ {id:'questions',name:'DE questions',short:'Questions',tag:'Practice',counts:true},
+ {id:'poc',name:'Office POC',short:'Office POC',tag:'Work'},
+ {id:'ai',name:'AI / Claude for DE',short:'AI agents',tag:'Secondary'}
+];
+const FOCUS=['concepts','project','questions'], FOCUS_MIN=60;
+const TARGETS=[
+ {id:'sql',name:'SQL questions'},{id:'py',name:'Python questions'},{id:'jobs',name:'Job applications'},
+ {id:'focus',name:`Days with ${FOCUS_MIN}+ min DE work`},{id:'concepts',name:'Concept sessions'},{id:'gym',name:'Gym days'},
+ {id:'other',name:'Social / creative days'},{id:'good',name:`Good days (${GOOD}+ of ${TRACKS.length})`}
 ];
 const TOPICS=['dbt','Snowflake','Databricks','SQL','Python','Interview Q&A'];
 const DEFAULT_OPT=[{id:'opt-reading',label:'Reading'},{id:'opt-editing',label:'Editing'},{id:'opt-going-out',label:'Going out'},{id:'opt-training',label:'Training / class'}];
@@ -197,16 +224,19 @@ const toT=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const fromT=t=>new Date(t).toISOString().slice(0,10);
 const addDays=(s,n)=>fromT(toT(s)+n*DAY);
 const fmt=(s,o={month:'short',day:'numeric'})=>new Date(toT(s)).toLocaleDateString(undefined,{...o,timeZone:'UTC'});
+const lenOf=start=>{const n=parseInt((S.sprints[start]||{}).len);return n>=1&&n<=31?n:LEN};
 function sprintOf(s){
- const diff=Math.round((toT(s)-toT(S.settings.sprintStart))/DAY), idx=Math.floor(diff/LEN), start=addDays(S.settings.sprintStart,idx*LEN);
- return {num:idx+1,start,end:addDays(start,LEN-1),day:diff-idx*LEN+1};
+ let start=S.settings.sprintStart,num=1,len=lenOf(start);
+ while(s<start){start=addDays(start,-LEN);num--;len=LEN}
+ while(s>=addDays(start,len)){start=addDays(start,len);num++;len=lenOf(start)}
+ return {num,start,len,end:addDays(start,len-1),day:Math.round((toT(s)-toT(start))/DAY)+1};
 }
 
 /* ---------- storage (falls back to memory if the browser blocks it) ---------- */
 const mem={};let storageOK=true;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return mem[k]??null}},
  set(k,v){try{localStorage.setItem(k,v)}catch(e){storageOK=false;mem[k]=v}}};
-const blankDay=()=>({checks:{},mins:{},topics:[],sql:0,py:0,notes:''});
+const blankDay=()=>({checks:{},mins:{},topics:[],sql:0,py:0,jobs:0,notes:''});
 function load(){
  try{S=JSON.parse(store.get(KEY)||'null')}catch(e){S=null}
  if(!S||!S.days){
@@ -237,7 +267,7 @@ function persist(){store.set(KEY,JSON.stringify(S))}
 function save(msg='Saved on this device'){persist();$('status').textContent=storageOK?msg:'Storage is blocked here: changes last until you close the tab. Export a backup.'}
 const getDay=d=>S.days[d]||blankDay();
 function editDay(fn){const d=S.days[cur]||(S.days[cur]=blankDay());fn(d);save();renderDayState();renderSprint()}
-function sprintData(start){return S.sprints[start]||(S.sprints[start]={goals:[],retro:''})}
+function sprintData(start){const d=S.sprints[start]||(S.sprints[start]={goals:[],retro:''});d.goals=d.goals||[];return d}
 const doneCount=d=>{const r=S.days[d];return r?TRACKS.filter(t=>r.checks[t.id]).length:0};
 
 /* ---------- build static track rows ---------- */
@@ -246,7 +276,7 @@ function buildTracks(){
  const box=$('tracks');
  TRACKS.forEach(t=>{
   const wrap=el('div','trow');wrap.dataset.track=t.id;
-  const row=el('div','item',`<input type="checkbox" id="t-${t.id}"><label for="t-${t.id}"><span class="lbl">${t.name}</span><span class="tag">${t.tag}</span>${t.sub?`<small>${t.sub}</small>`:''}</label><input class="mins" type="number" min="0" step="5" inputmode="numeric" placeholder="min" aria-label="Minutes on ${t.short}">`);
+  const row=el('div','item',`<input type="checkbox" id="t-${t.id}"><label for="t-${t.id}"><span class="lbl">${t.name}</span><span class="tag">${t.tag}</span></label><input class="mins" type="number" min="0" step="5" inputmode="numeric" placeholder="min" aria-label="Minutes on ${t.short}">`);
   wrap.append(row);
   const cb=row.querySelector('input[type=checkbox]'), mins=row.querySelector('.mins');
   cb.addEventListener('change',()=>editDay(d=>d.checks[t.id]=cb.checked));
@@ -271,7 +301,7 @@ function buildTracks(){
   box.append(wrap);
  });
  const sel=$('goal-track');
- [...TRACKS.map(t=>[t.id,t.short]),['other','Other']].forEach(([v,l])=>{const o=el('option');o.value=v;o.textContent=l;sel.append(o)});
+ [...TRACKS.map(t=>[t.id,t.short]),['jobs','Job search'],['other','Other']].forEach(([v,l])=>{const o=el('option');o.value=v;o.textContent=l;sel.append(o)});
 }
 
 /* ---------- render ---------- */
@@ -282,37 +312,37 @@ function renderDayState(){
   cb.checked=!!r.checks[t.id];wrap.querySelector('.item').classList.toggle('done',cb.checked);
   if(document.activeElement!==mins)mins.value=r.mins&&r.mins[t.id]?r.mins[t.id]:'';
  });
- document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',(r.topics||[]).includes(b.dataset.topic)));
+ document.querySelectorAll('[data-topic]').forEach(b=>b.classList.toggle('on',(r.topics||[]).includes(b.dataset.topic)));
  document.querySelectorAll('[data-count]').forEach(b=>b.textContent=r[b.dataset.count]||0);
  const n=doneCount(cur);
- $('progress').innerHTML=`<b>${n} of ${TRACKS.length}</b> focus tracks done${n>=GOOD?' — good day ✓':` · ${GOOD-n} more for a good day`}`;
+ $('progress').innerHTML=`<b>${n} of ${TRACKS.length}</b> done${n>=GOOD?' · good day ✓':` · ${GOOD-n} more for a good day`}`;
 }
 function renderOptional(){
- const box=$('optional-list'), r=getDay(cur);box.innerHTML='';
+ const box=$('optional-list'), edit=$('optional-edit'), r=getDay(cur);box.innerHTML='';edit.innerHTML='';
  S.settings.optional.forEach(o=>{
-  const wrap=el('div','trow'), row=el('div','item'), cb=el('input'), lab=el('label'), sp=el('span','lbl');
-  cb.type='checkbox';cb.id='o-'+o.id;cb.checked=!!r.checks[o.id];lab.htmlFor=cb.id;sp.textContent=o.label;lab.append(sp);
-  row.classList.toggle('done',cb.checked);row.append(cb,lab);
-  cb.addEventListener('change',()=>{editDay(d=>d.checks[o.id]=cb.checked);row.classList.toggle('done',cb.checked)});
-  if(!DEFAULT_OPT.some(x=>x.id===o.id)){
-   const del=el('button','del');del.textContent='×';del.title='Remove this activity';del.setAttribute('aria-label','Remove '+o.label);
-   del.addEventListener('click',()=>{if(!confirm(`Remove "${o.label}" from the list? Past check-ins stay in your data.`))return;S.settings.optional=S.settings.optional.filter(x=>x.id!==o.id);save();renderOptional()});
-   row.append(del);
-  }
-  wrap.append(row);box.append(wrap);
+  const b=el('button','chip'),on=!!r.checks[o.id];b.type='button';b.textContent=o.label;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  b.addEventListener('click',()=>{editDay(d=>d.checks[o.id]=!d.checks[o.id]);renderOptional()});box.append(b);
+  if(DEFAULT_OPT.some(x=>x.id===o.id))return;
+  const row=el('div','tl'),name=el('span'),del=el('button','del');name.textContent=o.label;del.type='button';del.textContent='×';del.setAttribute('aria-label','Remove '+o.label);
+  del.addEventListener('click',()=>{if(!confirm(`Remove "${o.label}" from the list? Past check-ins stay in your data.`))return;S.settings.optional=S.settings.optional.filter(x=>x.id!==o.id);save();renderOptional()});
+  row.append(name,del);edit.append(row);
  });
+ if(!edit.children.length)edit.append(el('div','hint','None yet. Add one from the Day tab.'));
+ const add=el('button','chip');add.type='button';add.textContent='+ add';
+ add.addEventListener('click',()=>{const v=(prompt('New activity')||'').trim().slice(0,35);if(!v)return;S.settings.optional.push({id:'custom-'+Date.now(),label:v});save();renderOptional()});box.append(add);
 }
 function renderSprint(){
  const sp=sprintOf(cur), now=today(), nowSp=sprintOf(now);
  $('sp-name').textContent=sp.num>=1?`Sprint ${sp.num}`:'Before Sprint 1';
  $('sp-dates').textContent=`${fmt(sp.start)} – ${fmt(sp.end,{month:'short',day:'numeric',year:'numeric'})}`;
- $('sp-day').textContent=`Day ${sp.day}`;
- const elapsed=now<sp.start?0:now>sp.end?LEN:nowSp.day;
- $('sp-bar').style.width=(elapsed/LEN*100)+'%';
+ $('sp-day').textContent=`Day ${sp.day}`;$('sp-len').textContent=sp.len;
+ renderTheme(sp);
+ const elapsed=now<sp.start?0:now>sp.end?sp.len:nowSp.day;
+ $('sp-bar').style.width=(elapsed/sp.len*100)+'%';
 
  // grid
- const g=$('grid');g.innerHTML='';
- const days=[...Array(LEN)].map((_,i)=>addDays(sp.start,i));
+ const g=$('grid');g.innerHTML='';g.style.setProperty('--len',sp.len);g.classList.toggle('short',sp.len<10);
+ const days=[...Array(sp.len)].map((_,i)=>addDays(sp.start,i));
  g.append(el('div','rl',''));
  days.forEach(d=>{const x=el('div','dn'+(d===now?' today':''));x.textContent=+d.slice(8);g.append(x)});
  g.append(el('div','rc',''));
@@ -321,7 +351,7 @@ function renderSprint(){
   const lab=el('div','rl');lab.textContent=t.short;lab.title=t.name;g.append(lab);
   let c=0;
   days.forEach(d=>{const on=!!(S.days[d]&&S.days[d].checks[t.id]);if(on){c++;if(d<=now)totalOn++}g.append(cellFor(d,on?'on':'',`${t.short} · ${fmt(d)}${on?' ✓':''}`,now))});
-  const rc=el('div','rc');rc.textContent=`${c}/${LEN}`;g.append(rc);
+  const rc=el('div','rc');rc.textContent=`${c}/${sp.len}`;g.append(rc);
  });
  const lab=el('div','rl');lab.textContent='Score';lab.style.color='var(--text)';g.append(lab);
  let good=0;
@@ -329,17 +359,14 @@ function renderSprint(){
  const rc=el('div','rc');rc.textContent=`${good}★`;rc.title='Good days (4+ of 6)';g.append(rc);
 
  // stats
- let sql=0,py=0,mins=0;const tc={};
- days.forEach(d=>{const r=S.days[d];if(!r)return;sql+=r.sql||0;py+=r.py||0;Object.values(r.mins||{}).forEach(m=>mins+=m||0);(r.topics||[]).forEach(x=>tc[x]=(tc[x]||0)+1)});
+ let sql=0,py=0,mins=0;
+ days.forEach(d=>{const r=S.days[d];if(!r)return;sql+=r.sql||0;py+=r.py||0;Object.entries(r.mins||{}).forEach(([k,m])=>{if(k!=='gym')mins+=m||0})});
  $('st-show').textContent=elapsed?Math.round(totalOn/(elapsed*TRACKS.length)*100)+'%':'—';
  $('st-streak').textContent=streak();
  $('st-q').textContent=`${sql} · ${py}`;
  $('st-hrs').textContent=mins>=60?(mins/60).toFixed(mins%60?1:0)+'h':mins+'m';
- const tp=$('topics');tp.innerHTML='';
- const lead=el('span');lead.style.border='0';lead.style.paddingLeft='0';lead.textContent='Concept days:';tp.append(lead);
- TOPICS.forEach(x=>{const s=el('span');s.innerHTML=`${x} <b>${tc[x]||0}</b>`;tp.append(s)});
 
- renderGoals(sp);
+ renderTargets(sp,days,good);renderGoals(sp);
  const retro=$('retro');if(document.activeElement!==retro)retro.value=(S.sprints[sp.start]||{}).retro||'';
 }
 function cellFor(d,cls,title,now){
@@ -351,35 +378,100 @@ function streak(){
  while(doneCount(d)>=GOOD&&n<3650){n++;d=addDays(d,-1)}return n;
 }
 function renderGoals(sp){
- const box=$('goals'), goals=(S.sprints[sp.start]||{goals:[]}).goals;box.innerHTML='';
- if(!goals.length)box.append(el('div','empty','No goals yet. Pick 3–5 outcomes you can finish in 15 days.'));
+ const box=$('goals'), goals=(S.sprints[sp.start]||{}).goals||[];box.innerHTML='';
+ if(!goals.length)box.append(el('div','empty',`No goals yet. Pick 3–5 outcomes you can finish in ${sp.len} days.`));
  goals.forEach(gl=>{
   const wrap=el('div','trow'), row=el('div','item'+(gl.done?' done':'')), cb=el('input'), lab=el('label'), sp1=el('span','lbl'), tg=el('span','tag');
   cb.type='checkbox';cb.id='g-'+gl.id;cb.checked=gl.done;lab.htmlFor=cb.id;sp1.textContent=gl.text;
-  const tr=TRACKS.find(t=>t.id===gl.track);tg.textContent=tr?tr.short:'Other';lab.append(sp1,tg);
+  const tr=TRACKS.find(t=>t.id===gl.track);tg.textContent=tr?tr.short:gl.track==='jobs'?'Job search':'Other';lab.append(sp1,tg);
   cb.addEventListener('change',()=>{gl.done=cb.checked;save();renderGoals(sp)});
   const del=el('button','del');del.textContent='×';del.title='Delete goal';del.setAttribute('aria-label','Delete goal '+gl.text);
   del.addEventListener('click',()=>{if(!confirm('Delete this goal?'))return;const sd=sprintData(sp.start);sd.goals=sd.goals.filter(x=>x.id!==gl.id);save();renderGoals(sp)});
-  row.append(cb,lab,del);wrap.append(row);box.append(wrap);
+  row.append(cb,lab,del);wrap.append(row,stepsOf(gl,sp));box.append(wrap);
  });
  $('goal-count').textContent=`${goals.filter(x=>x.done).length} of ${goals.length} done`;
 }
-function render(){renderDayState();renderOptional();$('notes').value=getDay(cur).notes||'';$('sp-start').value=S.settings.sprintStart;renderSprint()}
+const openGoals=new Set();
+function stepsOf(gl,sp){
+ const tasks=gl.tasks||[],box=el('details','steps'),sum=el('summary');box.open=openGoals.has(gl.id);
+ sum.textContent=tasks.length?`${tasks.filter(t=>t.done).length} of ${tasks.length} steps`:'Steps';box.append(sum);
+ box.addEventListener('toggle',()=>box.open?openGoals.add(gl.id):openGoals.delete(gl.id));
+ tasks.forEach((t,i)=>{
+  const row=el('div','step'+(t.done?' done':'')),cb=el('input'),lab=el('label'),del=el('button','del');
+  cb.type='checkbox';cb.id=`s-${gl.id}-${i}`;cb.checked=!!t.done;lab.htmlFor=cb.id;lab.textContent=t.text;
+  cb.addEventListener('change',()=>{t.done=cb.checked;save();renderGoals(sp)});
+  del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete step '+t.text);
+  del.addEventListener('click',()=>{if(!confirm('Delete this step?'))return;gl.tasks.splice(i,1);save();renderGoals(sp)});
+  row.append(cb,lab,del);box.append(row);
+ });
+ if(gl.success){const x=el('div','success');x.textContent='Success: '+gl.success;box.append(x)}
+ const add=el('button','chip');add.type='button';add.textContent='+ step';
+ add.addEventListener('click',()=>{const v=(prompt('New step for this goal')||'').trim();if(!v)return;(gl.tasks=gl.tasks||[]).push({text:v,done:false});save();renderGoals(sp)});
+ box.append(add);return box;
+}
+function renderTheme(sp){
+ const d=S.sprints[sp.start]||{},box=$('theme');box.innerHTML='';box.hidden=!d.theme&&!d.rule;
+ if(d.theme)box.append(document.createTextNode(d.theme));
+ if(d.rule){const x=el('small');x.textContent=d.rule;box.append(x)}
+}
+function renderTargets(sp,days,good){
+ const goals=(S.sprints[sp.start]||{}).targets||{},v={sql:0,py:0,jobs:0,focus:0,concepts:0,gym:0,other:0,good};
+ days.forEach(d=>{const r=S.days[d];if(!r)return;const c=r.checks||{},m=r.mins||{};
+  ['sql','py','jobs'].forEach(k=>v[k]+=r[k]||0);
+  if(FOCUS.reduce((a,k)=>a+(m[k]||0),0)>=FOCUS_MIN)v.focus++;
+  if(c.concepts)v.concepts++;if(c.gym)v.gym++;
+  if(Object.keys(c).some(k=>c[k]&&k!=='opt-reading'&&!TRACKS.some(t=>t.id===k)))v.other++});
+ const list=TARGETS.filter(t=>goals[t.id]>0),box=$('targets');box.innerHTML='';$('targets-sec').hidden=!list.length;
+ list.forEach(t=>{const hit=v[t.id]>=goals[t.id],w=el('div','target');
+  w.innerHTML=`<div><b class="${hit?'hit':''}">${v[t.id]} / ${+goals[t.id]}${hit?' ✓':''}</b>${t.name}</div><div class="bar"><i style="width:${Math.min(100,v[t.id]/goals[t.id]*100)}%"></i></div>`;box.append(w)});
+ $('target-count').textContent=`${list.filter(t=>v[t.id]>=goals[t.id]).length} of ${list.length} met`;
+}
+/* These hold text inputs, so they are redrawn only when the day or the data changes, not on each keystroke. */
+function renderPlan(){
+ const sp=sprintOf(cur),plan=(S.sprints[sp.start]||{}).plan||{},p=plan[cur]||{};
+ $('plan-focus').value=p.focus||'';$('plan-out').value=p.out||'';renderPlanList();
+}
+function renderPlanList(){
+ const sp=sprintOf(cur),plan=(S.sprints[sp.start]||{}).plan||{},box=$('plan-list');box.innerHTML='';
+ for(let i=0;i<sp.len;i++){const d=addDays(sp.start,i),p=plan[d]||{},b=el('button','planrow'+(d===cur?' sel':'')),day=el('b'),txt=el('span'),out=el('small');
+  b.type='button';day.textContent=fmt(d);txt.textContent=p.focus||'—';out.textContent=p.out||'';txt.append(out);b.append(day,txt);b.addEventListener('click',()=>{setDate(d);showTab('day');scrollTo(0,0)});box.append(b)}
+}
+function renderSettings(){
+ const sp=sprintOf(cur),d=S.sprints[sp.start]||{},box=$('target-edit');
+ $('sp-theme').value=d.theme||'';$('sp-length').value=sp.len;$('sp-length').disabled=sp.num<1;box.innerHTML='';
+ TARGETS.forEach(t=>{const l=el('label','field'),i=el('input');l.textContent=t.name;i.type='number';i.min=0;i.inputMode='numeric';i.value=(d.targets||{})[t.id]||'';
+  i.addEventListener('input',()=>{const x=sprintData(sp.start);(x.targets=x.targets||{})[t.id]=Math.max(0,parseInt(i.value)||0);save();renderSprint()});l.append(i);box.append(l)});
+}
+function renderAnnual(){
+ const a=(S.sprints[sprintOf(cur).start]||{}).annual,box=$('annual-body');$('annual').hidden=!a;box.innerHTML='';if(!a)return;
+ $('annual-title').textContent=a.title||'Annual review';
+ (a.sections||[]).forEach(sec=>{const h=el('h3');h.textContent=sec.title;box.append(h);
+  (sec.items||[]).forEach(it=>{const l=el('label','field'),t=el('textarea');l.textContent=it.q;t.rows=2;t.value=it.a||'';t.addEventListener('input',()=>{it.a=t.value;save()});l.append(t);box.append(l)})});
+ if(a.note){const n=el('div','hint');n.style.whiteSpace='pre-line';n.textContent=a.note;box.append(n)}
+}
+function render(){renderPlan();renderSettings();renderAnnual();renderDayState();renderOptional();$('notes').value=getDay(cur).notes||'';$('sp-start').value=S.settings.sprintStart;renderSprint()}
 function setDate(d){if(!d)return;cur=d;$('day').value=d;render()}
 
 /* ---------- events ---------- */
-load();buildTracks();setDate(today());
+function showTab(t){['day','sprint'].forEach(k=>{$('view-'+k).hidden=k!==t;$('tab-'+k).classList.toggle('on',k===t);$('tab-'+k).setAttribute('aria-pressed',k===t)})}
+$('tab-day').addEventListener('click',()=>showTab('day'));$('tab-sprint').addEventListener('click',()=>showTab('sprint'));
+load();buildTracks();setDate(today());showTab('day');
 $('day').addEventListener('change',e=>setDate(e.target.value));
 $('prev').addEventListener('click',()=>setDate(addDays(cur,-1)));
 $('next').addEventListener('click',()=>setDate(addDays(cur,1)));
 $('today').addEventListener('click',()=>setDate(today()));
 $('notes').addEventListener('input',e=>{const d=S.days[cur]||(S.days[cur]=blankDay());d.notes=e.target.value;save()});
 $('retro').addEventListener('input',e=>{sprintData(sprintOf(cur).start).retro=e.target.value;save()});
-$('sp-start').addEventListener('change',e=>{if(!e.target.value)return;S.settings.sprintStart=e.target.value;save('Sprint start updated');renderSprint()});
+$('sp-start').addEventListener('change',e=>{if(!e.target.value)return;S.settings.sprintStart=e.target.value;save('Sprint start updated');render()});
+const editPlan=(k,v)=>{const d=sprintData(sprintOf(cur).start);d.plan=d.plan||{};(d.plan[cur]=d.plan[cur]||{})[k]=v;save();renderPlanList()};
+$('plan-focus').addEventListener('input',e=>editPlan('focus',e.target.value));
+$('plan-out').addEventListener('input',e=>editPlan('out',e.target.value));
+$('jobs-plus').addEventListener('click',()=>editDay(d=>d.jobs=(d.jobs||0)+1));
+$('jobs-minus').addEventListener('click',()=>editDay(d=>d.jobs=Math.max(0,(d.jobs||0)-1)));
+$('sp-theme').addEventListener('input',e=>{const sp=sprintOf(cur);sprintData(sp.start).theme=e.target.value;save();renderTheme(sp)});
+$('sp-length').addEventListener('change',e=>{const n=parseInt(e.target.value);if(n>=1&&n<=31){sprintData(sprintOf(cur).start).len=n;save('Sprint length updated')}render()});
 $('goal-add').addEventListener('click',()=>{const v=$('goal-text').value.trim();if(!v)return;sprintData(sprintOf(cur).start).goals.push({id:'g'+Date.now(),text:v,track:$('goal-track').value,done:false});$('goal-text').value='';save();renderSprint()});
 $('goal-text').addEventListener('keydown',e=>{if(e.key==='Enter')$('goal-add').click()});
-$('add').addEventListener('click',()=>{const v=$('new-optional').value.trim();if(!v)return;S.settings.optional.push({id:'custom-'+Date.now(),label:v});$('new-optional').value='';save();renderOptional()});
-$('new-optional').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()});
 $('export').addEventListener('click',()=>{persist();const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daily-log-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('status').textContent='Backup exported'});
 $('import').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',async e=>{
