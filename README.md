@@ -14,9 +14,9 @@ Personal operating system for continuous improvement — career, fitness, learni
 
 A daily check-in with two tabs, **Day** and **Sprint**, organised in sprints (15 days by default, or any length from 1 to 31).
 
-- Six focus tracks: Gym, DE concepts & interview (dbt, Snowflake, Databricks, SQL, Python), DE project (AWS lakehouse), DE questions (SQL / Python counters), Office POC, and AI / Claude for data engineering.
+- Four focus tracks: Gym, DE concepts & interview (dbt, Snowflake, Databricks, SQL, Python), DE project, and DE questions (SQL / Python counters).
 - Optional activities (Reading, Editing, Going out, Training / class, plus your own), and a quick note for each day.
-- Sprint view: a day-by-day grid, consistency %, a streak of good days (4+ of 6 tracks), question totals, focused time (gym excluded).
+- Sprint view: a day-by-day grid, consistency %, a streak of good days (3+ of 4 tracks), question totals, focused time (gym excluded).
 - Sprint theme, a plan for each day, goals with steps, outcome targets with progress bars, and a sprint review.
 - A job applications counter, and an optional annual review.
 

@@ -197,14 +197,12 @@ footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5}
 
 <script>
 const $=id=>document.getElementById(id);
-const KEY='daily-log-sprint-v2', OLD_KEY='daily-log-minimal-v1', LEN=15, DAY=864e5, GOOD=4;
+const KEY='daily-log-sprint-v2', OLD_KEY='daily-log-minimal-v1', LEN=15, DAY=864e5, GOOD=3;
 const TRACKS=[
  {id:'gym',name:'Gym / movement',short:'Gym',tag:'Health'},
  {id:'concepts',name:'DE concepts & interview',short:'Concepts',tag:'Learn',topics:true},
- {id:'project',name:'DE project — AWS lakehouse',short:'Project',tag:'Build'},
- {id:'questions',name:'DE questions',short:'Questions',tag:'Practice',counts:true},
- {id:'poc',name:'Office POC',short:'Office POC',tag:'Work'},
- {id:'ai',name:'AI / Claude for DE',short:'AI agents',tag:'Secondary'}
+ {id:'project',name:'DE project',short:'Project',tag:'Build'},
+ {id:'questions',name:'DE questions',short:'Questions',tag:'Practice',counts:true}
 ];
 const FOCUS=['concepts','project','questions'], FOCUS_MIN=60;
 const TARGETS=[
@@ -212,6 +210,7 @@ const TARGETS=[
  {id:'focus',name:`Days with ${FOCUS_MIN}+ min DE work`},{id:'concepts',name:'Concept sessions'},{id:'gym',name:'Gym days'},
  {id:'other',name:'Social / creative days'},{id:'good',name:`Good days (${GOOD}+ of ${TRACKS.length})`}
 ];
+const OLD_TRACKS=['poc','ai']; // removed 2026-12-24; past ticks stay in the data
 const TOPICS=['dbt','Snowflake','Databricks','SQL','Python','Interview Q&A'];
 const DEFAULT_OPT=[{id:'opt-reading',label:'Reading'},{id:'opt-editing',label:'Editing'},{id:'opt-going-out',label:'Going out'},{id:'opt-training',label:'Training / class'}];
 const REMOVED_OPT=['opt-singing'];
@@ -356,7 +355,7 @@ function renderSprint(){
  const lab=el('div','rl');lab.textContent='Score';lab.style.color='var(--text)';g.append(lab);
  let good=0;
  days.forEach(d=>{const n=doneCount(d);if(n>=GOOD)good++;const lvl=n===0?'':n>=GOOD?'s4':n>=3?'s3':n>=2?'s2':'s1';g.append(cellFor(d,lvl,`${fmt(d)} · ${n} of ${TRACKS.length}`,now))});
- const rc=el('div','rc');rc.textContent=`${good}★`;rc.title='Good days (4+ of 6)';g.append(rc);
+ const rc=el('div','rc');rc.textContent=`${good}★`;rc.title=`Good days (${GOOD}+ of ${TRACKS.length})`;g.append(rc);
 
  // stats
  let sql=0,py=0,mins=0;
@@ -420,7 +419,7 @@ function renderTargets(sp,days,good){
   ['sql','py','jobs'].forEach(k=>v[k]+=r[k]||0);
   if(FOCUS.reduce((a,k)=>a+(m[k]||0),0)>=FOCUS_MIN)v.focus++;
   if(c.concepts)v.concepts++;if(c.gym)v.gym++;
-  if(Object.keys(c).some(k=>c[k]&&k!=='opt-reading'&&!TRACKS.some(t=>t.id===k)))v.other++});
+  if(Object.keys(c).some(k=>c[k]&&k!=='opt-reading'&&!OLD_TRACKS.includes(k)&&!TRACKS.some(t=>t.id===k)))v.other++});
  const list=TARGETS.filter(t=>goals[t.id]>0),box=$('targets');box.innerHTML='';$('targets-sec').hidden=!list.length;
  list.forEach(t=>{const hit=v[t.id]>=goals[t.id],w=el('div','target');
   w.innerHTML=`<div><b class="${hit?'hit':''}">${v[t.id]} / ${+goals[t.id]}${hit?' ✓':''}</b>${t.name}</div><div class="bar"><i style="width:${Math.min(100,v[t.id]/goals[t.id]*100)}%"></i></div>`;box.append(w)});
