@@ -37,13 +37,28 @@ A daily check-in built around short sprints: 15 days by default, or any length f
 
 ## Financial Tracker
 
-A simple monthly money tracker. Months run from the 27th to the 26th. It has two tabs.
+A simple monthly money tracker for expenses, an emergency fund and a SIP. Months run from the 27th to the 26th. It has two tabs.
 
-- **Spend:** what is left this month and per day, one reminder when something needs attention, and the expense list.
-- **Plan:** income split into expenses, emergency fund and SIP. Mark each transfer when it is done, and see how many months remain to the emergency fund goal (6 months of expenses by default). These figures start empty and stay on the device.
-- Default expense budget of ₹49,000 across seven categories: Rent + essentials, Groceries, Transport / Auto, Food + Zomato + Coffee, Social + Entertainment, Miscellaneous, Buffer. Tap **Plan → Edit** to change an amount; the next month starts with the same budget.
-- Add an expense in two taps (amount, category), tap one to edit it, × to delete.
-- CSV export, plus Backup and Restore.
+<p>
+  <img src="screenshots/financial-tracker-spend.png" width="300" alt="Spend tab: amount left to spend, add expense form and expense list">
+  <img src="screenshots/financial-tracker-plan.png" width="300" alt="Plan tab: monthly plan, emergency fund progress, SIP and expense budget">
+</p>
+
+*Screenshots use sample data.*
+
+**Spend**: what you use each day
+
+- What is left this month, and how much that is per day.
+- A reminder when nothing has been logged for 3 days, the budget is overspent, or a category is running ahead.
+- Add an expense with an amount and a category. Tap one to edit it, × to delete.
+
+**Plan**: where the month's money goes
+
+- Income split into expenses, emergency fund and SIP. These start empty: tap **Edit** to fill them in.
+- Emergency fund progress, and about how many months remain to the goal (6 months of expenses unless you change it).
+- Mark each transfer when you have made it. The app only keeps a record; it never moves money.
+- A budget for each of seven categories, ₹49,000 in total until you change it. The next month starts with the same plan.
+- CSV export, Backup and Restore.
 
 ## Install on Android
 
