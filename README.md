@@ -14,6 +14,13 @@ Personal operating system for continuous improvement — career, fitness, learni
 
 A daily check-in built around short sprints: 15 days by default, or any length from 1 to 31. It has two tabs.
 
+<p>
+  <img src="screenshots/daily-tracker-day.png" width="300" alt="Day tab: main focus, four tracks with minutes, job applications and other activities">
+  <img src="screenshots/daily-tracker-sprint.png" width="300" alt="Sprint tab: day-by-day grid, stats, goals and targets">
+</p>
+
+*Screenshots use sample data.*
+
 **Day**: what you fill in each day
 
 - A main focus, and what "done" looks like.
